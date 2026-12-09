@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Интерактивная демонстрация цифрового аудита ИТ для компании «Юнипро».">
+  <meta name="description" content="Предложение по аудиту ИТ ПАО «Юнипро». Состав обследования, цифровой периметр и результаты проекта.">
   <title>Цифровой аудит ИТ для «Юнипро» · 1С-КСУ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,33 +54,70 @@ p { line-height: 1.6; }
 .text-btn { border: 0; padding: .15rem 0; background: transparent; color: var(--blue); text-align: left; font-weight: 700; }
 .text-btn:hover { text-decoration: underline; }
 .hero, .map-section { color: white; background: var(--navy); }
-.hero { position: relative; isolation: isolate; background: radial-gradient(ellipse at 81% 49%, #135487 0%, #0a2b4d 39%, #071b31 75%); overflow: hidden; }
-.hero::before { content: ""; position: absolute; z-index: -1; inset: 0; background-image: linear-gradient(#aedaf714 1px, transparent 1px), linear-gradient(90deg, #aedaf714 1px, transparent 1px); background-size: 32px 32px; mask-image: radial-gradient(ellipse at 77% 52%, #000 4%, transparent 68%); }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1.18fr) 1fr; align-items: center; gap: 30px; min-height: min(72vh, 660px); padding-block: 62px 70px; }
+.hero { position: relative; isolation: isolate; overflow: hidden; background: #102b46; }
+.hero-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 52%; animation: photo-arrival 7.5s cubic-bezier(.15,.55,.3,1) both; }
+.hero::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #081a2af5 0%, #081a2ae3 27%, #081b2f80 58%, #081b2f10 91%), linear-gradient(0deg, #081b2fa0, transparent 42%); }
+.hero-layout { position: relative; display: grid; align-items: center; min-height: clamp(540px, 84svh, 900px); padding-block: 82px 102px; }
+.hero-copy { max-width: 700px; animation: copy-arrival .85s cubic-bezier(.2,.7,.2,1) both; }
+.hero-credit { position: absolute; right: 0; bottom: 23px; color: #fff; font-size: .79rem; text-decoration: none; padding: 8px 13px; border: 1px solid #fff6; border-radius: 40px; background: #091c30a8; }
 .eyebrow { color: #075787; font-size: .76rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
-.hero h1 { font-size: clamp(3rem, 7.6vw, 7.2rem); line-height: .98; font-weight: 800; letter-spacing: -.07em; }
-.hero h1 > span { display: block; }
-.hero h1 em { color: #86d1ff; font-style: normal; }
-.lead { color: #d3e6f4; font-size: clamp(1.02rem, 1.65vw, 1.24rem); max-width: 44ch; margin-top: 25px; }
+.hero h1 { font-size: clamp(3.2rem, 6.7vw, 6.9rem); line-height: .98; font-weight: 750; letter-spacing: -.072em; max-width: 13ch; }
+.lead { color: #edf5ff; font-size: clamp(1rem, 1.55vw, 1.22rem); max-width: 48ch; margin-top: 23px; }
 .actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 26px; }
 .hero .outline, .map-section .outline { border-color: #80a5c4; }
-.hero-graphic { position: relative; display: grid; place-items: center; min-width: 0; aspect-ratio: 1; background: linear-gradient(90deg, transparent calc(50% - .5px), #9fd9ff38 50%, transparent calc(50% + .5px)), linear-gradient(0deg, transparent calc(50% - .5px), #9fd9ff38 50%, transparent calc(50% + .5px)); }
-.orbit { position: absolute; border: 1px solid #91d4ff58; border-radius: 50%; width: 89%; height: 89%; pointer-events: none; }
-.o2 { width: 66%; height: 66%; border-style: dashed; }
-.o3 { width: 43%; height: 43%; border-color: #bde8ffbc; }
-.graphic-core, .core-icon { position: relative; display: grid; place-items: center; width: 36%; height: 36%; border-radius: 50%; border: 1px solid #addcff8e; background: radial-gradient(circle at 30% 20%, #359bdd90, #0b315bd6); box-shadow: inset 0 0 30px #77cdff38, 0 0 65px #68ccff42; }
-.graphic-core:hover { background-color: #428ec7; }
-.graphic-core i, .core-icon i { position: absolute; width: 43%; height: 23%; border: 1px solid #d5f1ff; transform: rotate(-29deg) skewX(30deg); border-radius: 4px; background: #57b2f338; }
-.graphic-core i:nth-child(1), .core-icon i:nth-child(1) { margin-top: -22%; }
-.graphic-core i:nth-child(3), .core-icon i:nth-child(3) { margin-top: 22%; }
-.signal { position: absolute; min-height: 38px; padding: .45rem .8rem; border: 1px solid #baebff77; border-radius: 30px; background: #0e3456; color: #e4f3fc; font-size: .84rem; font-weight: 750; }
-.signal:hover { background: #1d5683; border-color: #c6ecff; }
-.s1 { top: 9%; right: 20%; }.s2 { top: 30%; left: 4%; }.s3 { right: 0; bottom: 25%; }.s4 { bottom: 9%; left: 23%; }
+.hero .primary, .hero .outline { border-radius: 40px; min-height: 48px; padding-inline: 1.2rem; }
+.hero .primary { color: #0e2e4a; background: #f5faff; }
+.hero .primary:hover { background: #cdeaff; }
+.core-icon { position: relative; display: grid; place-items: center; border-radius: 50%; border: 1px solid #addcff8e; background: #359bdd90; box-shadow: 0 0 20px #68ccff42; }
+.core-icon i { position: absolute; width: 43%; height: 23%; border: 1px solid #d5f1ff; transform: rotate(-29deg) skewX(30deg); border-radius: 4px; background: #57b2f338; }
+.core-icon i:nth-child(1) { margin-top: -22%; }
+.core-icon i:nth-child(3) { margin-top: 22%; }
 .section { padding-block: clamp(52px, 7vw, 105px); }
 .pale { background: var(--pale); }
 .section-head { display: grid; grid-template-columns: 1.28fr .72fr; align-items: end; gap: 16px 38px; margin-bottom: 27px; }
 h2 { font-size: clamp(2.05rem, 4.25vw, 4.2rem); line-height: 1.02; font-weight: 800; }
 .section-head > p, .panel p { color: var(--muted); }
+.editorial-head { grid-template-columns: 1.3fr .7fr; gap: 14px 48px; margin-bottom: clamp(26px, 4vw, 55px); }
+.editorial-head h2 { font-size: clamp(2.15rem, 5.3vw, 5.5rem); font-weight: 750; letter-spacing: -.065em; }
+.editorial-head > p { max-width: 41ch; }
+.editorial-list { border-top: 1px solid var(--edge); }
+.editorial-row { display: grid; grid-template-columns: 1.15fr 1fr auto; align-items: center; gap: 16px 38px; padding: clamp(18px, 3.2vw, 37px) 0; border: 0; border-bottom: 1px solid var(--edge); width: 100%; background: transparent; text-align: left; }
+.editorial-description { max-width: 51ch; color: var(--muted); line-height: 1.6; }
+.editorial-title { padding: 0; border: 0; color: var(--ink); background: transparent; text-align: left; font-size: clamp(1.15rem, 2.45vw, 2.5rem); line-height: 1.13; letter-spacing: -.048em; font-weight: 750; }
+.editorial-row:hover .editorial-title { color: var(--blue); }
+.round-open { min-width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid #b2c9dc; border-radius: 50%; background: transparent; color: var(--blue); transition: color .2s, background-color .2s; }
+.round-open i, .round-open i::after { display: block; width: 14px; height: 1.5px; background: currentColor; }
+.round-open i::after { content: ""; transform: rotate(90deg); }
+.editorial-row:hover .round-open { background: var(--blue); color: white; }
+.gallery-section { background: #edf2f7; }
+.photo-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr); gap: clamp(16px, 4vw, 54px); align-items: end; }
+.photo-grid figure { margin: 0; }
+.photo-grid figure:first-child { margin-bottom: 36px; }
+.photo-frame { aspect-ratio: 4 / 3; overflow: hidden; background: #c7d7e7; }
+.photo-grid figure:first-child .photo-frame { aspect-ratio: 5 / 4; }
+.photo-grid img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .75s cubic-bezier(.2,.7,.2,1); }
+.photo-grid figure:hover img { transform: scale(1.045); }
+.photo-grid figcaption { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 5px 12px; padding-block: 11px; border-bottom: 1px solid #bfd0e1; }
+.photo-grid figcaption span { font-size: .83rem; color: var(--muted); }
+.all-sites { margin-top: 18px; }
+.audit-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; counter-reset: stage; }
+.audit-steps li { border-top: 1px solid var(--edge); padding-block: 16px; counter-increment: stage; }
+.audit-steps li::before { content: counter(stage, decimal-leading-zero); display: block; color: var(--blue); font-size: .81rem; font-weight: 750; margin-bottom: 10px; }
+.audit-steps p { margin-top: 6px; color: var(--muted); }
+.method { margin-top: 23px; border: 1px solid var(--edge); border-radius: 12px; padding: 14px 18px; }
+.method summary, .photo-credits summary { cursor: pointer; font-weight: 750; }
+.method h3 { margin-top: 17px; }
+.method .grid, .method .path { margin-top: 7px; }
+.method .tag { margin-top: 7px; }
+.scroll-progress { position: fixed; inset: 0 0 auto; z-index: 8; height: 3px; pointer-events: none; }
+.scroll-progress i { display: block; width: 100%; height: 100%; transform: scaleX(0); transform-origin: left; background: #0088e5; }
+@supports (animation-timeline: scroll()) {
+  .scroll-progress i { animation: scroll-track linear both; animation-timeline: scroll(); }
+}
+@keyframes scroll-track { to { transform: scaleX(1); } }
+@keyframes photo-arrival { from { transform: scale(1.105); } to { transform: scale(1.014); } }
+@keyframes copy-arrival { from { transform: translateY(15px); opacity: .35; } to { transform: none; opacity: 1; } }
+@keyframes draw-link { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .map-section .section-head > p { color: #c9e0f1; }
 .business-grid { display: grid; grid-template-columns: 1.18fr 1fr 1fr; gap: 13px; }
 .feature, .panel, .layer, .maturity-card { padding: clamp(15px, 2.3vw, 27px); border: 1px solid var(--edge); border-radius: 16px; background: white; }
@@ -118,6 +155,7 @@ input[type="search"], input[type="text"] { border: 1px solid #8da7bd; color: var
 .map-board { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .74fr) minmax(0, 1fr); grid-template-areas: "lt t rt" "lm c rm" "lb b rb"; align-items: center; gap: 12px 38px; margin-top: 18px; padding: 17px; border: 1px solid #557c9c; border-radius: 18px; background: radial-gradient(ellipse at center, #15568477, #0d284673 72%), radial-gradient(circle, #9ec9ea55 1px, transparent 1.4px) 0 0 / 19px 19px; }
 .map-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .wire { fill: none; stroke: #9ed7fb; stroke-width: 1.5; pointer-events: none; }
+.animate-links .wire { stroke-dasharray: 1; animation: draw-link 700ms ease-out both; }
 .wire-hit { fill: none; stroke: transparent; stroke-width: 18; pointer-events: stroke; cursor: pointer; }
 .map-lines g:hover .wire, .map-lines g:focus-visible .wire { stroke: #ffd476; stroke-width: 4; }
 .branch, .map-core { position: relative; z-index: 1; }
@@ -152,12 +190,17 @@ input[type="search"], input[type="text"] { border: 1px solid #8da7bd; color: var
 .assistant-callout, .closing { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-top: 20px; padding: clamp(16px, 3vw, 34px); border-radius: 16px; background: #dcecf8; }
 .closing { background: #0a2b4d; color: white; }
 .closing p, .assistant-callout p { margin-top: 5px; }
-.footer { display: flex; gap: 12px 28px; flex-wrap: wrap; padding-block: 22px 80px; color: var(--muted); font-size: .88rem; }
+.footer { padding-block: 24px 80px; color: var(--muted); font-size: .88rem; }
+.footer-nav { display: flex; gap: 12px 28px; flex-wrap: wrap; }
+.photo-credits { margin-top: 15px; }
+.photo-credits ul { padding-left: 1.2rem; }
 .footer strong { margin-right: auto; }
 .presenter { position: fixed; z-index: 6; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 7px; width: max-content; max-width: calc(100% - 16px); padding: 6px; color: white; background: #0a2947; border: 1px solid #6589a9; border-radius: 14px; box-shadow: 0 8px 30px #04182b55; }
 .presenter > span { padding-inline: .3rem; font-size: .84rem; text-align: center; }
 .detail { max-width: min(625px, 100%); width: 100%; height: 100%; max-height: 100%; margin: 0 0 0 auto; padding: 0; border: 0; border-left: 1px solid var(--edge); color: var(--ink); background: #f9fcff; box-shadow: -8px 0 42px #04182b40; }
 .detail::backdrop { background: #00192f9c; }
+.detail[open] { animation: panel-arrival .24s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes panel-arrival { from { transform: translateX(24px); opacity: .5; } to { transform: none; opacity: 1; } }
 .detail-inner { min-height: 100%; padding: 16px clamp(15px, 4vw, 35px) 25px; }
 .detail-top { display: flex; justify-content: space-between; align-items: start; gap: 9px; margin-bottom: 13px; }
 .detail-top nav { color: var(--blue); font-size: .85rem; line-height: 1.45; }
@@ -191,8 +234,9 @@ input[type="search"], input[type="text"] { border: 1px solid #8da7bd; color: var
   .top nav { grid-row: 2; grid-column: 1 / -1; flex-wrap: wrap; }
   .top nav a { font-size: .82rem; }
   .top > button { grid-column: 2; grid-row: 1; font-size: .78rem; padding-inline: .5rem; }
-  .hero-grid { grid-template-columns: 1fr; padding-block: 51px 43px; }
-  .hero-graphic { width: min(86%, 340px); justify-self: center; }
+  .hero-layout { min-height: clamp(510px, 75svh, 800px); padding-block: 53px 77px; }
+  .hero-photo { object-position: 64% center; }
+  .hero::before { background: linear-gradient(90deg, #081a2aeb, #081b2f84), linear-gradient(0deg, #081b2f80, transparent 45%); }
   .section-head, .business-grid { grid-template-columns: 1fr; }
   .section-head { gap: 12px; }
   .grid.three, .ribbon { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -202,6 +246,10 @@ input[type="search"], input[type="text"] { border: 1px solid #8da7bd; color: var
   .branch { width: 100%; }
   .branch-item, .branch-link { min-height: 32px; }
   .assistant-callout, .closing { align-items: flex-start; flex-direction: column; }
+  .editorial-row { grid-template-columns: minmax(0, 1fr) auto; gap: 7px 12px; }
+  .editorial-description { grid-column: 1; }
+  .round-open { grid-column: 2; grid-row: 1 / span 2; }
+  .audit-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 465px) {
   .wrap { width: calc(100% - 28px); }
@@ -212,8 +260,17 @@ input[type="search"], input[type="text"] { border: 1px solid #8da7bd; color: var
   .brand-caption { font-size: .66rem; }
   .presenter { gap: 3px; }
   .presenter .primary, .presenter .outline, .presenter .icon { padding: .4rem; width: auto; font-size: .76rem; }
+  .hero h1 { font-size: clamp(2.65rem, 11vw, 3.5rem); }
+  .photo-grid { grid-template-columns: 1fr; }
+  .photo-grid figure:first-child { margin-bottom: 0; }
+  .audit-steps { grid-template-columns: 1fr; gap: 3px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-photo, .hero-copy, .detail[open], .animate-links .wire { animation: none; }
+  .photo-grid img, .round-open { transition: none; }
+  .scroll-progress { display: none; }
+}
 
 </style>
   <script type="module">
@@ -226,13 +283,13 @@ const sources = {
 };
 
 const branches = [
-  ['business', 'Бизнес и процессы', 'Что обеспечивает ИТ', 'left-top', ['contract', 'generation', 'repairs']],
+  ['business', 'Бизнес и процессы', 'Что обеспечивает ИТ', 'left-top', ['generation', 'repairs', 'safety']],
   ['applications', 'Прикладные системы', 'Чем пользуются сотрудники', 'left-mid', ['edms', 'erp', 'portal']],
   ['platforms', 'Платформы и данные', 'На чём работают приложения', 'left-bottom', ['platform', 'database', 'os']],
   ['integrations', 'Интеграции', 'Как системы обмениваются данными', 'top', ['exchange', 'catalog-exchange']],
   ['infrastructure', 'Инфраструктура и связь', 'Где работают системы', 'right-top', ['server', 'site', 'network']],
   ['protection', 'Доступ и защита', 'Кто получает права и как они проверяются', 'right-mid', ['access-flow', 'role-matrix', 'requirement-access']],
-  ['services', 'ИТ-сервисы и активы', 'Как поддерживают системы', 'right-bottom', ['helpdesk', 'licenses', 'service-level']],
+  ['services', 'ИТ сервисы и активы', 'Как поддерживают системы', 'right-bottom', ['helpdesk', 'licenses', 'service-level']],
   ['development', 'ИИ и развитие', 'Что можно улучшить', 'bottom', ['assistant-model', 'roadmap']],
 ];
 
@@ -245,7 +302,7 @@ for (const [id, title, body, , links] of branches) add('branch-' + id, title, '�
 add('perimeter', 'Цифровой периметр «Юнипро»', 'Обзор карты', 'На установочной встрече согласуем площадки, процессы, системы, участников и глубину обследования. Модель ниже показывает, как карта связывает объекты внутри согласованного периметра.', branches.map(([id]) => 'branch-' + id), { fields: { 'В карте': 'Процессы, приложения, интеграции, инфраструктура, доступ, сопровождение и мероприятия', 'Границы': 'Согласуются с заказчиком' } });
 
 const plants = [
-  ['surgut', 'Сургутская ГРЭС-2', 'Ханты-Мансийский автономный округ — Югра'],
+  ['surgut', 'Сургутская ГРЭС № 2', 'Югра'],
   ['bereza', 'Берёзовская ГРЭС', 'Красноярский край'],
   ['shatura', 'Шатурская ГРЭС', 'Московская область'],
   ['smolensk', 'Смоленская ГРЭС', 'Смоленская область'],
@@ -253,62 +310,59 @@ const plants = [
 ];
 for (const [id, title, region] of plants) add(id, title, 'Филиал', 'Одна из пяти тепловых электростанций ПАО «Юнипро».', [], { refs: ['plants', 'company'], fields: { Регион: region } });
 add('company', 'Тепловая генерация', 'Публичный факт', 'ПАО «Юнипро» работает в секторе тепловой генерации. В состав компании входят пять тепловых электростанций. Компания также представлена на рынках распределённой генерации и инжиниринга.', plants.map(([id]) => id), { refs: ['company'] });
-add('esg', 'Приоритеты устойчивого развития', 'Публичный факт', 'Среди приоритетов — охрана окружающей среды, безопасность и здоровье, благополучие сотрудников, качество управления и операционная эффективность.', [], { refs: ['esg'] });
+add('esg', 'Приоритеты устойчивого развития', 'Публичный факт', 'Среди приоритетов компании охрана окружающей среды, безопасность и здоровье, благополучие сотрудников, качество управления и операционная эффективность.', [], { refs: ['esg'] });
 add('journal', 'Оперативные электронные журналы', 'Исторический факт', 'Годовой отчёт за 2020 год описывает внедрение оперативных электронных журналов в рамках цифровизации оперативно-диспетчерского управления в том периоде.', [], { refs: ['annual'] });
-add('procurement-it', 'Автоматизация закупок и учёт ИТ-активов', 'Публичный план', 'В открытом плане выделены автоматизация проверки закупочных документов и внедрение учёта ИТ-активов. Публикация отражает план закупок. Статус эксплуатации уточняется на обследовании.', [], { refs: ['purchases'] });
+add('procurement-it', 'Автоматизация закупок и учёт ИТ активов', 'Публичный план', 'В открытом плане выделены автоматизация проверки закупочных документов и внедрение учёта ИТ-активов. Публикация отражает план закупок. Статус эксплуатации уточняется на обследовании.', [], { refs: ['purchases'] });
 add('sources', 'Публичные источники', 'Источники', 'Справочные сведения о компании, филиалах, стратегии и ИТ-инициативах.', ['company', 'esg', 'journal', 'procurement-it'], { refs: Object.keys(sources) });
 
-const processes = ['generation', 'repairs', 'contract', 'safety', 'finance', 'people'];
+const processes = ['generation', 'repairs', 'safety', 'finance', 'people'];
 add('generation', 'Генерация и диспетчеризация', 'Процесс', 'Передача производственных показателей и ведение оперативного журнала. При обследовании проверяем полноту данных и доступность сервисов.', ['identity', 'journal', 'network'], { fields: { 'ИТ-поддержка': 'Журнал показателей и уведомления', 'Ручная операция': 'Разбор незаполненных показаний', 'Показатель': 'Полнота записей и доступность сервиса' } });
 add('repairs', 'Ремонты и эксплуатация', 'Процесс', 'Планирование работ, подтверждение исполнения и учёт ресурсов.', ['erp', 'service-level'], { fields: { 'Ручная операция': 'Сверка исключений по заявкам', 'Показатель': 'Доля работ, закрытых в срок' } });
 add('safety', 'Охрана труда и экология', 'Процесс', 'Учёт мероприятий и подтверждающих документов.', ['portal', 'requirement-ecology', 'requirement-safety'], { fields: { 'Ручная операция': 'Проверка полноты доказательств', 'Показатель': 'Выполнение мероприятий в срок' } });
-add('finance', 'Финансы и учёт', 'Процесс', 'Учёт обязательств и сверка итогов с договорными данными.', ['erp', 'requirement-accounting', 'licenses'], { fields: { 'Ручная операция': 'Сверка расхождений', 'Показатель': 'Количество расхождений перед закрытием' } });
+add('finance', 'Финансы и учёт', 'Процесс', 'Учёт обязательств и сверка итогов с первичными данными.', ['erp', 'requirement-accounting', 'licenses'], { fields: { 'Ручная операция': 'Сверка расхождений', 'Показатель': 'Количество расхождений перед закрытием' } });
 add('people', 'Персонал и управление', 'Процесс', 'Кадровое изменение инициирует пересмотр полномочий в системах.', ['access-flow', 'role-matrix'], { fields: { 'Ручная операция': 'Подтверждение полномочий владельцем процесса', 'Показатель': 'Доля прав, пересмотренных в срок' } });
-add('contract', 'Согласование договора', 'Процесс', 'Инициатор создаёт карточку, согласующий проверяет условия, владелец процесса разбирает исключения. Статус передаётся в систему учёта.', ['edms', 'erp', 'manual-check', 'contract-rules', 'exchange'], { fields: { Владелец: 'Руководитель договорной функции', Автоматизация: 'Регистрация карточки, маршрутизация и передача статуса', 'Ручные операции': 'Разбор исключений и сверка реквизитов', Показатели: 'Медианное время согласования и доля возвратов' } });
-add('manual-check', 'Ручная сверка исключений', 'Операция', 'При несовпадении реквизитов инициатор сверяет данные вручную. В пилоте можно проверить автоматическую сверку и оставить сотруднику разбор расхождений.', ['contract', 'exchange', 'recommend-contract']);
-add('edms', 'Система электронного документооборота', 'Система', 'Хранит карточки и версии договоров, запускает маршруты согласования.', ['contract', 'exchange', 'platform', 'role-edms', 'contract-rules', 'passport', 'helpdesk'], { aliases: 'сэд эдo эдо договор', fields: { Владелец: 'Договорная функция', Сопровождение: 'Команда корпоративных приложений', Среда: 'Условная промышленная', 'Версия компонента': 'Демо 2.4', Ограничение: 'Исключения сверяются вручную' } });
-add('erp', 'ERP · система учёта ресурсов', 'Система', 'Регистрирует договорное обязательство и показывает его статус в учёте.', ['contract', 'finance', 'repairs', 'exchange', 'role-erp', 'recommend-erp'], { fields: { Владелец: 'Финансовая функция', Сопровождение: 'Корпоративные приложения', Среда: 'Условная промышленная', Версия: 'Демо 5.2', Ограничение: 'Обработка расхождений отдельной операцией' } });
+add('edms', 'Система электронного документооборота', 'Система', 'Хранит документы, ведёт историю версий и выполняет правила маршрутизации.', ['exchange', 'platform', 'role-edms', 'passport', 'helpdesk'], { aliases: 'сэд эдо документы', fields: { Владелец: 'Владелец документооборота', Сопровождение: 'Команда корпоративных приложений', Среда: 'Условная промышленная', 'Версия компонента': 'Демо 2.4', Ограничение: 'Исключения сверяются вручную' } });
+add('erp', 'ERP · система учёта ресурсов', 'Система', 'Ведёт учёт ресурсов, операций и обязательств.', ['finance', 'repairs', 'exchange', 'role-erp', 'recommend-erp'], { fields: { Владелец: 'Финансовая функция', Сопровождение: 'Корпоративные приложения', Среда: 'Условная промышленная', Версия: 'Демо 5.2', Ограничение: 'Обработка расхождений отдельной операцией' } });
 add('portal', 'Корпоративный портал', 'Система', 'Принимает заявки на обслуживание и хранит ссылки на поручения.', ['role-portal', 'helpdesk', 'recommend-orders'], { fields: { Владелец: 'Внутренние сервисы', Версия: 'Демо 3.1' } });
 add('platform', 'Платформа приложений', 'Платформа', 'Запускает правила согласования и передаёт запросы в базу.', ['edms', 'exchange', 'database', 'os', 'server', 'passport'], { fields: { Владелец: 'Администратор приложений', Версия: 'Демо 4.0' } });
-add('database', 'СУБД документооборота', 'Платформа', 'Система управления базой данных хранит договорные карточки, статусы и историю изменений.', ['platform', 'server', 'passport', 'recommend-platform'], { aliases: 'база данных бд субд', fields: { Размещение: 'Виртуальный сервер приложений', Доступность: 'Резервная копия и проверка восстановления', Последствие: 'Недоступность карточек и согласования' } });
+add('database', 'СУБД документооборота', 'Платформа', 'Система управления базой данных хранит карточки документов, статусы и историю изменений.', ['platform', 'server', 'passport', 'recommend-platform'], { aliases: 'база данных бд субд', fields: { Размещение: 'Виртуальный сервер приложений', Доступность: 'Резервная копия и проверка восстановления', Последствие: 'Недоступность карточек и согласования' } });
 add('os', 'Серверная операционная система', 'Платформа', 'Обеспечивает работу виртуального узла. Проверяем обновления, совместимость и варианты замены.', ['platform', 'server', 'recommend-platform']);
 add('server', 'Виртуальный сервер приложений', 'Инфраструктура', 'Предоставляет вычислительные ресурсы для платформы и базы. Проверяется нагрузка, запас мощности и восстановление.', ['database', 'os', 'site', 'network', 'passport'], { fields: { 'Доступность': 'Условная резервная копия и журнал восстановления', 'Допустимый простой': 'Уточняется при обследовании' } });
 add('site', 'Площадка размещения', 'Инфраструктура', 'Условное размещение виртуального сервера. Проверяем резервирование ресурсов, питания и каналов.', ['server', 'network', 'passport']);
 add('network', 'Канал связи', 'Инфраструктура', 'Обеспечивает доступ площадок к приложениям. Проверяем пропускную способность, резервный маршрут и время переключения.', ['site', 'server', 'service-level']);
-add('exchange', 'Передача карточки и статуса СЭД → ERP', 'Интеграция', 'Интеграция — обмен данными между системами. При сбое учёт не получает обновлённый статус, а сотрудник сверяет карточку вручную.', ['edms', 'erp', 'platform', 'exchange-spec', 'manual-check'], { fields: { Источник: 'Система электронного документооборота', Получатель: 'ERP', Данные: 'Идентификатор, реквизиты, статус и время изменения', Периодичность: 'По изменению статуса', Контроль: 'Журнал ошибок и повторов', Владелец: 'Сопровождение интеграций' } });
+add('exchange', 'Обмен данными между СЭД и ERP', 'Интеграция', 'Интеграция обеспечивает обмен данными между системами. При сбое для сверки статуса потребуется дополнительная операция.', ['edms', 'erp', 'platform', 'exchange-spec'], { fields: { Источник: 'Система электронного документооборота', Получатель: 'ERP', Данные: 'Идентификатор, реквизиты, статус и время изменения', Периодичность: 'По изменению статуса', Контроль: 'Журнал ошибок и повторов', Владелец: 'Сопровождение интеграций' } });
 add('catalog-exchange', 'Синхронизация справочника пользователей', 'Интеграция', 'Каталог передаёт идентификаторы для входа в приложения. Расхождение может задержать изменение роли.', ['identity', 'edms', 'role-matrix']);
 add('identity', 'Каталог пользователей', 'Доступ', 'Хранит учётные записи и группы доступа к корпоративным сервисам.', ['role-identity', 'catalog-exchange', 'access-flow']);
-add('access-flow', 'Управление доступом', 'Доступ', 'Заявка на доступ → согласование владельцем → назначение роли → пересмотр при кадровом изменении.', ['access-request', 'access-approval', 'role-matrix', 'access-review', 'requirement-access']);
+add('access-flow', 'Управление доступом', 'Доступ', 'Порядок включает заявку, согласование, назначение роли и пересмотр при кадровом изменении.', ['access-request', 'access-approval', 'role-matrix', 'access-review', 'requirement-access']);
 add('access-request', 'Заявка на доступ', 'Операция', 'Руководитель указывает систему и роль, нужную сотруднику.', ['portal', 'access-approval']);
 add('access-approval', 'Согласование доступа', 'Операция', 'Владелец процесса проверяет полномочия и фиксирует решение.', ['access-request', 'role-matrix']);
 add('access-review', 'Пересмотр доступа', 'Операция', 'После смены должности владелец подтверждает актуальность роли или инициирует её отзыв.', ['people', 'requirement-access', 'risk-access']);
 const roles = [
   ['role-edms', 'СЭД · роль согласующего', 'edms'],
-  ['role-erp', 'ERP · роль учёта договоров', 'erp'],
+  ['role-erp', 'ERP · роль специалиста по учёту', 'erp'],
   ['role-portal', 'Портал · роль инициатора', 'portal'],
   ['role-identity', 'Каталог · группа доступа', 'identity'],
   ['role-support', 'Сервис поддержки · роль оператора', 'helpdesk'],
 ];
 for (const [id, title, system] of roles) add(id, title, 'Точка назначения роли', 'В демонстрационной модели ответственная команда назначает и проверяет право по согласованной заявке. Матрица содержит владельца и условие пересмотра.', [system, 'role-matrix', 'action-access']);
 add('helpdesk', 'Первая линия поддержки', 'Сервис', 'Регистрирует обращения, решает типовые вопросы и передаёт сложные случаи профильной команде.', ['service-level', 'role-support', 'recommend-ai', 'assistant-model']);
-add('licenses', 'Лицензии и использование функций', 'ИТ-активы', 'Условный пример: 120 лицензий, 40 активных пользователей за 30 дней и 3 из 10 регулярно используемых функций.', ['recommend-license', 'finance'], { fields: { Расходы: 'Нужны данные о тарифе и периоде договора', Проверить: 'Сезонность, договорные условия, типы лицензий и бизнес-операции' } });
+add('licenses', 'Лицензии и использование функций', 'ИТ активы', 'В демонстрационной модели 120 лицензий, 40 активных пользователей за 30 дней и 3 из 10 регулярно используемых функций.', ['recommend-license', 'finance'], { fields: { Расходы: 'Нужны данные о тарифе и периоде договора', Проверить: 'Сезонность, договорные условия, типы лицензий и бизнес-операции' } });
 add('service-level', 'Показатели поддержки', 'Сервис', 'Уровень сервиса согласуется с владельцем. Измеряем время ответа и решения, соблюдение сроков и повторные обращения.', ['helpdesk', 'network', 'project-plan']);
 
 const documents = [
-  ['contract-rules', 'Регламент согласования договора', 'Версия Д-1 · Договорная функция', 'Инициатор регистрирует проект договора. Согласующий проверяет условия и отмечает решение. При расхождении статуса карточку передают владельцу процесса для ручной сверки.', ['contract', 'edms', 'manual-check']],
-  ['exchange-spec', 'Описание обмена СЭД ↔ ERP', 'Версия Д-2 · Сопровождение интеграций', 'При изменении статуса СЭД отправляет идентификатор договора и новый статус. Ошибка регистрируется в журнале. Повтор выполняет ответственный за обмен после проверки.', ['exchange', 'edms', 'erp']],
+  ['exchange-spec', 'Описание обмена между СЭД и ERP', 'Версия Д-2 · Сопровождение интеграций', 'При изменении статуса СЭД отправляет идентификатор документа и новый статус. Ошибка регистрируется в журнале. Повтор выполняет ответственный за обмен после проверки.', ['exchange', 'edms', 'erp']],
   ['passport', 'Паспорт системы', 'Версия Д-1 · Администратор приложений', 'В карточке системы фиксируют назначение, платформу, базу, сервер, размещение, ответственного и порядок проверки восстановления.', ['edms', 'platform', 'database', 'server', 'site']],
   ['role-matrix', 'Матрица ролей', 'Версия Д-3 · Владелец процесса доступа', 'В каждой точке назначений фиксируют роль, владельца согласования и причину выдачи. При смене должности право пересматривают.', [...roles.map(([id]) => id), 'requirement-access', 'evidence-access']],
 ];
 for (const [id, title, version, body, links] of documents) add(id, title, 'Фрагмент документа', body, links, { fields: { 'Версия и владелец': version }, quote: true });
 
 const assessmentPath = ['requirement-access', 'evidence-access', 'finding-access', 'risk-access', 'recommend-access', 'action-access'];
-add('requirement-access', 'Пересмотр роли при смене должности', 'Требование', 'Условный регламент требует пересматривать права согласующего при кадровом изменении.', ['role-matrix', 'evidence-access'], { fields: { Статус: 'Есть отклонение', Применимость: 'Условный регламент договора и управления доступом' } });
-add('evidence-access', 'Матрица и выгрузка назначений', 'Доказательство', 'В примере запись о переводе от 14.09 и контрольная выгрузка от 21.09 показывают активную роль согласующего после кадрового изменения.', ['requirement-access', 'role-matrix', 'finding-access']);
+add('requirement-access', 'Пересмотр роли при смене должности', 'Требование', 'Условный регламент требует пересматривать права пользователя при кадровом изменении.', ['role-matrix', 'evidence-access'], { fields: { Статус: 'Есть отклонение', Применимость: 'Условный регламент управления доступом' } });
+add('evidence-access', 'Матрица и выгрузка назначений', 'Доказательство', 'В примере запись о переводе от 14.09 и контрольная выгрузка от 21.09 показывают активную роль пользователя после кадрового изменения.', ['requirement-access', 'role-matrix', 'finding-access']);
 add('finding-access', 'Роль сохранилась после перевода', 'Наблюдение', 'В демонстрационной выгрузке пересмотр назначения отсутствует. В обследовании факт подтверждают владелец процесса и журнал изменений.', ['evidence-access', 'risk-access']);
-add('risk-access', 'Согласование без полномочий', 'Риск', 'Сотрудник с прежней ролью может согласовать договор после смены должности.', ['finding-access', 'contract', 'recommend-access'], { fields: { Вероятность: 'Средняя · условная оценка', Влияние: 'Высокое · недействительное согласование и повторная проверка', 'При сохранении': 'Ручная сверка прав и риск повторения' } });
+add('risk-access', 'Доступ по прежней роли', 'Риск', 'Бывшие полномочия сохраняются после смены должности и могут использоваться для действий за пределами новой роли.', ['finding-access', 'access-flow', 'recommend-access'], { fields: { Вероятность: 'Средняя · условная оценка', Влияние: 'Высокое · операции по прежним полномочиям и повторная проверка', 'При сохранении': 'Ручная сверка прав и риск повторения' } });
 add('recommend-access', 'Сверить и унифицировать роли', 'Рекомендация', 'Сверить кадровые события с назначениями, утвердить владельцев ролей и проверить единый источник назначений на ограниченной группе.', ['risk-access', 'role-matrix', 'action-access']);
-add('action-access', 'Инвентаризация и пилот унификации ролей', 'Мероприятие', 'Перед пилотом согласовать ролевую модель. Затем сверить активные права и проверить корректный отзыв при смене должности.', ['recommend-access', 'role-matrix', 'roadmap'], { fields: { Владелец: 'ИТ и владельцы договорного процесса', Приоритет: 'Высокий · демонстрационный', Очередность: 'После инвентаризации и согласования модели', 'Оценка': '10–15 человеко-дней · условно для пилота одной группы', 'Бюджет': 'Трудоёмкость × согласованная ставка, отдельно возможные интеграции', 'Ожидаемый эффект': 'Снижение объёма ручных сверок и числа устаревших назначений', 'Критерий пилота': 'Все тестовые переводы обработаны в согласованный срок' } });
+add('action-access', 'Инвентаризация и пилот унификации ролей', 'Мероприятие', 'Перед пилотом согласовать ролевую модель. Затем сверить активные права и проверить корректный отзыв при смене должности.', ['recommend-access', 'role-matrix', 'roadmap'], { fields: { Владелец: 'ИТ и владельцы процессов', Приоритет: 'Высокий · демонстрационный', Очередность: 'После инвентаризации и согласования модели', 'Оценка': '10–15 человеко-дней · условно для пилота одной группы', 'Бюджет': 'Трудоёмкость × согласованная ставка, отдельно возможные интеграции', 'Ожидаемый эффект': 'Снижение объёма ручных сверок и числа устаревших назначений', 'Критерий пилота': 'Все тестовые переводы обработаны в согласованный срок' } });
 
 const requirementGroups = [
   ['Внутренние регламенты', 'requirement-access'],
@@ -323,52 +377,45 @@ for (const [id, title, target, application, evidence, status] of [
   ['requirement-security', 'Подтверждение владельца доступа', 'access-flow', 'Демонстрационная заявка в СЭД', 'Заявка, запись согласования, журнал назначения', 'Подтверждено'],
   ['requirement-ecology', 'Подтверждение экологических измерений', 'safety', 'Уточнить по виду площадки и обязательствам', 'Регламент и образец первичной записи', 'Нужны данные'],
   ['requirement-safety', 'Подтверждение выполнения мероприятий по охране труда', 'safety', 'Уточнить по работам и локальным правилам', 'План мероприятий и подтверждение выполнения', 'Нужны данные'],
-  ['requirement-accounting', 'Сверка договора и учётной записи', 'finance', 'Условный регламент отражения договора', 'Идентификатор, сумма, статус и отметка сверки', 'Подтверждено'],
+  ['requirement-accounting', 'Сверка первичных данных и учётной записи', 'finance', 'Условный регламент учёта операций', 'Идентификатор, сумма, статус и отметка сверки', 'Подтверждено'],
 ]) add(id, title, 'Требование', 'Применимость и критерии подтверждаются у владельца процесса при обследовании.', [target], { fields: { Применимость: application, Доказательство: evidence, Статус: status } });
 
-const recommendations = ['recommend-license', 'recommend-contract', 'recommend-orders', 'recommend-platform', 'recommend-ai', 'recommend-erp'];
+const recommendations = ['recommend-license', 'recommend-orders', 'recommend-platform', 'recommend-ai', 'recommend-erp'];
 for (const [id, title, body, links, measure] of [
   ['recommend-license', 'Пересмотреть состав лицензий', 'Сравнить перераспределение лицензий, объединение функций и замену. Для оценки нужны договор, репрезентативная статистика и стоимость перехода.', ['licenses'], 'Стоимость владения и число реально нужных лицензий'],
-  ['recommend-contract', 'Упростить маршрут договора', 'Сравнить настройку правил и перевнедрение маршрута. Начать с ручной сверки, повторного ввода и очередей.', ['contract', 'manual-check'], 'Медианное время согласования и доля возвратов'],
   ['recommend-orders', 'Свести поручения в единый реестр', 'Связать протокол, владельца, срок и результат. Сравнить отдельный реестр с возможностями корпоративного портала.', ['portal'], 'Доля назначенных владельцев и количество просрочек'],
   ['recommend-platform', 'Проверить замену платформы, СУБД и ОС', 'Собрать список зависимостей, требования совместимости и условия восстановления. Проверить миграцию на тестовой среде.', ['os', 'database'], 'Успешная миграция и восстановление в согласованный срок'],
   ['recommend-ai', 'Пилот ИИ на первой линии', 'Проверить ответы по базе знаний и передачу специалисту. Зафиксировать исходные метрики и условия контроля.', ['helpdesk', 'assistant-model'], 'Время решения и доля проверенных корректных ответов'],
-  ['recommend-erp', 'Сократить ручной ввод в ERP', 'Сравнить доработку блока и изменение интеграции. Замерить объём операций, дублирование полей и стоимость поддержки.', ['erp', 'exchange'], 'Время регистрации договора и число ручных исправлений'],
+  ['recommend-erp', 'Сократить ручной ввод в ERP', 'Сравнить доработку блока и изменение интеграции. Замерить объём операций, дублирование полей и стоимость поддержки.', ['erp', 'exchange'], 'Время регистрации операции и число ручных исправлений'],
 ]) add(id, title, 'Рекомендация', body, [...links, 'roadmap'], { fields: { 'Что измерить': measure } });
 
 const auditAreas = ['audit-infra', 'audit-apps', 'audit-services', 'audit-ai'];
 for (const [id, title, body, links, level] of [
-  ['audit-infra', 'Инфраструктура и связь', 'Размещение и мощности до трёх лет, сети, точки отказа, резервирование, мониторинг и восстановление. Подтверждение — схемы, замеры, журнал восстановления.', ['server', 'site', 'network', 'database'], 'Нужны данные'],
-  ['audit-apps', 'Прикладные системы и интеграции', 'Реестры и версии, владельцы, размещение, обновляемость, техдолг, частота обменов и влияние сбоев. Подтверждение — паспорта, журналы и показатели.', ['edms', 'exchange', 'passport'], 'Применяется частично · есть паспорт, проверяем стабильность обмена'],
-  ['audit-services', 'ИТ-сервисы и активы', 'Каталог, поддержка, инциденты и изменения, уровни сервиса, лицензии и жизненный цикл активов. Подтверждение — заявки, каталог и договоры.', ['helpdesk', 'licenses', 'service-level'], 'Регламентировано · есть роли и порядок обработки заявок'],
+  ['audit-infra', 'Инфраструктура и связь', 'Размещение и мощности до трёх лет, сети, точки отказа, резервирование, мониторинг и восстановление. Для подтверждения используем схемы, замеры, журнал восстановления.', ['server', 'site', 'network', 'database'], 'Нужны данные'],
+  ['audit-apps', 'Прикладные системы и интеграции', 'Реестры и версии, владельцы, размещение, обновляемость, техдолг, частота обменов и влияние сбоев. Для подтверждения используем паспорта, журналы и показатели.', ['edms', 'exchange', 'passport'], 'Применяется частично · есть паспорт, проверяем стабильность обмена'],
+  ['audit-services', 'ИТ сервисы и активы', 'Каталог, поддержка, инциденты и изменения, уровни сервиса, лицензии и жизненный цикл активов. Для подтверждения используем заявки, каталог и договоры.', ['helpdesk', 'licenses', 'service-level'], 'Регламентировано · есть роли и порядок обработки заявок'],
   ['audit-ai', 'Применение ИИ', 'Действующие и планируемые сценарии, готовность данных и инфраструктуры, интеграции, затраты и эффект. Для пилота фиксируем критерии и проверку человеком.', ['assistant-model', 'recommend-ai'], 'Не формализовано · критерии пилота предстоит согласовать'],
-]) add(id, title, 'Направление аудита', body, links, { fields: { 'Демо-оценка зрелости': level } });
+]) add(id, title, 'Направление аудита', body, links, { fields: { 'Оценка зрелости': level } });
 
 const deliverables = ['perimeter', 'report', 'risk-register', 'roadmap', 'conclusion', 'project-plan'];
 add('report', 'Отчёт о текущем состоянии', 'Пример результата', 'Реестры систем и интеграций, оценка текущего состояния и зрелости с обоснованием по каждому направлению.', auditAreas, { fields: { Формат: 'Карта и отчёт Word', Содержание: 'Объект, сведения, источник, оценка, обоснование' } });
 add('risk-register', 'Реестр рисков и замечаний', 'Пример результата', 'Основание, вероятность, влияние, бизнес-последствие и приоритет устранения.', ['risk-access', 'finding-access', 'recommend-access', 'roadmap']);
-add('roadmap', 'Дорожная карта изменений', 'Пример результата', 'Сначала инвентаризация и согласование, затем пилоты, после — решение о тиражировании по фактическому эффекту.', ['action-access', ...recommendations], { fields: { 'Карточка мероприятия': 'Приоритет, зависимости, ответственный, сроки и критерий проверки', 'Бюджет': 'Ориентиры по этапам с допущениями' } });
+add('roadmap', 'Дорожная карта изменений', 'Пример результата', 'Сначала инвентаризация и согласование, затем пилоты и оценка фактического эффекта перед тиражированием.', ['action-access', ...recommendations], { fields: { 'Карточка мероприятия': 'Приоритет, зависимости, ответственный, сроки и критерий проверки', 'Бюджет': 'Ориентиры по этапам с допущениями' } });
 add('conclusion', 'Заключение и предложение следующих работ', 'Пример результата', 'Ключевые решения, состав и этапы дальнейших работ, роли, сроки и бюджетные ориентиры. Итоги представляются и защищаются на встрече.', ['report', 'risk-register', 'roadmap'], { fields: { Формат: 'Заключение и рекомендации Word, итоговая презентация' } });
 add('project-plan', 'План обследования', 'Пример результата', 'Старт в первую неделю: согласуем периметр, участников и порядок доступа. Затем интервью и замеры, сверка с владельцами, подготовка карты и защита выводов.', auditAreas, { fields: { Ориентир: 'Четыре месяца, уточняется после согласования объёма', 'На старте': 'Системы, площадки, процессы, владельцы и доступные документы', Внедрение: 'Возможный следующий этап после рекомендаций' } });
-add('assistant-model', 'ИИ-помощник по карте', 'Сценарий ИИ', 'Ответы по демонстрационной карте со ссылками на источники. Для рабочей версии отдельно согласуются доступ, контроль ответов и сопровождение.', ['role-matrix', 'contract', 'roadmap'], { assistant: true });
+add('assistant-model', 'ИИ-помощник по карте', 'Сценарий ИИ', 'Ответы по демонстрационной карте со ссылками на источники. Для рабочей версии отдельно согласуются доступ, контроль ответов и сопровождение.', ['role-matrix', 'perimeter', 'roadmap'], { assistant: true });
 
 const nodes = Object.fromEntries(entries.map((item) => [item.id, item]));
-const contractRoute = ['contract', 'edms', 'exchange', 'platform', 'database', 'server', 'site', 'passport'];
 const scenarios = [
   { question: 'Где назначаются роли пользователей?', matches: /где.*рол|назнача.*рол|рол.*назнача/, text: 'В демонстрационной модели пять точек назначения ролей. В матрице указаны владельцы и правила пересмотра.', links: [...roles.map(([id]) => id), 'role-matrix'] },
-  { question: 'Какие системы обеспечивают согласование договоров?', matches: /договор|согласован/, text: 'СЭД регистрирует и согласует договор. ERP получает карточку и статус через обмен и отражает обязательство в учёте.', links: ['edms', 'erp', 'exchange', 'contract-rules', 'recommend-contract'] },
+  { question: 'Что входит в периметр аудита?', matches: /периметр|состав.*аудит|входит/, text: 'Периметр определяем совместно с заказчиком. Карта включает процессы, системы, данные, инфраструктуру, сопровождение и меры развития.', links: ['perimeter', 'project-plan', 'roadmap'] },
   { question: 'Как происходит управление доступом пользователей?', matches: /доступ|заявк.*прав/, text: 'Доступ проходит заявку, согласование владельцем, назначение роли и пересмотр при кадровом изменении.', links: ['access-request', 'access-approval', 'role-matrix', 'access-review'] },
   { question: 'Почему не унифицируются бизнес-роли?', matches: /унифиц|бизнес.?рол|един.*рол/, text: 'В условном примере назначения выполняются в нескольких местах, а после перевода сотрудника роль сохранилась. Для пилота нужно сверить правила и согласовать единый источник назначений.', links: ['finding-access', 'role-matrix', 'recommend-access', 'action-access'] },
 ];
 
 
 const $ = (selector) => document.querySelector(selector);
-const sections = [['business', 'Бизнес'], ['landscape', 'ИТ-слои'], ['map', 'Карта'], ['assessment', 'Оценка'], ['results', 'Результаты']];
-const layerGroups = [
-  ['Прикладные системы', 'В них сотрудники оформляют и согласуют документы.', 'edms', 'erp'],
-  ['Платформы, СУБД и ОС', 'Запускают приложения и хранят их данные.', 'platform', 'database', 'os'],
-  ['Инфраструктура и связь', 'Серверы и каналы делают сервис доступным на площадках.', 'server', 'site', 'network'],
-];
+const sections = [['landscape', 'Состав аудита'], ['map', 'Периметр'], ['assessment', 'Порядок работ'], ['results', 'Результаты']];
 const detail = $('#detail');
 const content = $('#detail-content');
 const crumbs = $('#crumbs');
@@ -376,9 +423,6 @@ let returnFocus;
 let anchor = '#map';
 let detailOrigin = null;
 let currentObject;
-let stepsShown = 1;
-let showRoute = false;
-let comparison = 'now';
 let presenter = false;
 let presenterStep = 0;
 let requirement = 0;
@@ -403,38 +447,39 @@ const refs = (keys) => keys.map((id) => {
 }).join('');
 
 $('#nav').innerHTML = sections.map(([id, title]) => `<a href="#${id}">${title}</a>`).join('');
-$('#business-content').innerHTML = `
-  <div class="business-grid">
-    <article class="feature"><h3>Тепловая генерация</h3><p>Пять электростанций. Надёжность, безопасность и эффективность определяют требования к ИТ.</p><div class="stack">${nodeButton('company', 'О компании')}${nodeButton('esg')}</div></article>
-    <article class="panel"><h3>Площадки</h3><div class="stack">${tiles(plants.map(([id]) => id))}</div></article>
-    <article class="panel"><h3>ИТ-инициативы</h3><div class="stack">${tiles(['journal', 'procurement-it'])}</div></article>
-  </div>
-  <div class="subhead"><h3>Бизнес-процессы</h3><span class="tag">Демонстрационная модель</span></div>
-  <div class="grid three">${tiles(processes)}</div>
-  <button class="primary spaced" type="button" data-open="contract">Пример договора</button>`;
+const scope = [
+  ['audit-apps', 'Прикладные системы и интеграции', 'Определим назначение систем, их владельцев и связи. Проверим, как передаются данные и какие операции требуют ручной обработки.'],
+  ['audit-infra', 'Инфраструктура и связь', 'Оценим вычислительные ресурсы, каналы связи, резервное копирование и готовность к восстановлению после сбоя.'],
+  ['audit-services', 'ИТ сервисы и активы', 'Проверим порядок обработки обращений, затраты на сопровождение и использование лицензий.'],
+  ['audit-ai', 'Применение ИИ', 'Оценим действующие решения и определим задачи для пилота. Укажем требования к данным и критерии оценки эффекта.'],
+];
+const outputs = [
+  ['perimeter', 'Цифровая карта периметра', 'Связи между процессами, системами, инфраструктурой, владельцами и документами.'],
+  ['report', 'Отчёт о текущем состоянии', 'Результаты обследования по четырём блокам и обоснование оценок.'],
+  ['risk-register', 'Реестр рисков и замечаний', 'Основания выводов, последствия для процессов и приоритет устранения.'],
+  ['roadmap', 'План мероприятий', 'Очередность работ, зависимости, ожидаемый эффект, бюджетные оценки и критерии приёмки.'],
+];
 
-function renderLayers() {
-  $('#layers').innerHTML = layerGroups.map(([title, description, ...ids], index) => {
-    const expanded = index < stepsShown;
-    return `<article class="layer ${expanded ? 'layer-open' : ''}"><button type="button" class="layer-toggle" data-layer="${index}" aria-expanded="${expanded}" aria-controls="layer-${index}"><span class="step-number">0${index + 1}</span><strong>${title}</strong><span aria-hidden="true">${expanded ? '−' : '+'}</span></button><div class="layer-content" id="layer-${index}" ${expanded ? '' : 'hidden'}><p>${description}</p><div class="grid three">${tiles(ids)}</div></div></article>`;
-  }).join('');
+function renderEditorialRows(items) {
+  return items.map(([id, title, description]) => `<button class="editorial-row" type="button" data-open="${id}" data-reveal>
+    <span class="editorial-title">${escape(title)}</span>
+    <span class="editorial-description">${escape(description)}</span>
+    <span class="round-open" aria-hidden="true"><i></i></span>
+  </button>`).join('');
 }
-renderLayers();
-$('#cross-layers').innerHTML = tiles(['exchange', 'access-flow', 'helpdesk', 'assistant-model']);
+$('#audit-scope').innerHTML = renderEditorialRows(scope);
 
 function renderBoard() {
   $('#map-filters').innerHTML = `<div class="filter-options">${branches.map(([id, title]) => `<label><input type="checkbox" data-branch="${id}" ${hiddenBranches.has(id) ? '' : 'checked'}> ${title}</label>`).join('')}<label><input type="checkbox" id="link-filter" ${linksVisible ? 'checked' : ''}> Связи периметра</label><button class="text-btn" data-action="reset">Сбросить фильтры</button></div>`;
   $('#map-filters').hidden = !filtersOpen;
-  const routeBranches = showRoute ? new Set(contractRoute.map(branchOf)) : new Set();
   const board = $('#map-board');
   board.innerHTML = `
     <svg id="map-lines" class="map-lines" role="group" aria-label="Связи веток"></svg>
     <button class="map-core" type="button" data-open="perimeter"><span class="core-icon" aria-hidden="true"><i></i><i></i><i></i></span><strong>Цифровой<br>периметр</strong><small>ЮНИПРО</small></button>
     ${branches.filter(([id]) => !hiddenBranches.has(id)).map((branch) => {
       const [id, title, , placement, ids] = branch;
-      return `<article class="branch ${routeBranches.has(id) ? 'branch-highlight' : ''}" data-position="${placement}" id="branch-card-${id}">${nodeButton('branch-' + id, title, 'branch-title')}<div class="branch-items">${tiles(ids, 'branch-item')}</div>${linksVisible ? nodeButton(branchLink(branch), 'Связь с периметром', 'branch-link') : ''}</article>`;
+      return `<article class="branch" data-position="${placement}" id="branch-card-${id}">${nodeButton('branch-' + id, title, 'branch-title')}<div class="branch-items">${tiles(ids, 'branch-item')}</div>${linksVisible ? nodeButton(branchLink(branch), 'Связь с периметром', 'branch-link') : ''}</article>`;
     }).join('')}`;
-  renderPath();
   renderSearch();
   scheduleLines();
 }
@@ -463,14 +508,8 @@ function drawLines() {
     const middle = vertical ? (cy + endY) / 2 : (cx + endX) / 2;
     const control = vertical ? `${cx} ${middle}, ${endX} ${middle}` : `${middle} ${cy}, ${middle} ${endY}`;
     const path = `M ${cx} ${cy} C ${control}, ${endX} ${endY}`;
-    return `<g role="button" tabindex="0" aria-label="Связь с веткой ${title}" data-open="${branchLink(branch)}"><path class="wire" d="${path}"/><path class="wire-hit" d="${path}"/></g>`;
+    return `<g role="button" tabindex="0" aria-label="Связь с веткой ${title}" data-open="${branchLink(branch)}"><path class="wire" pathLength="1" d="${path}"/><path class="wire-hit" d="${path}"/></g>`;
   }).join('');
-}
-
-function renderPath() {
-  const element = $('#map-path');
-  element.hidden = !showRoute;
-  if (showRoute) element.innerHTML = `<h3>Маршрут договора</h3><div class="path">${tiles(contractRoute, 'path-node')}</div><button class="text-btn" data-action="route">Свернуть маршрут</button>`;
 }
 
 function renderSearch() {
@@ -487,23 +526,27 @@ function renderSearch() {
 renderBoard();
 new ResizeObserver(scheduleLines).observe($('#map-board'));
 
-function renderAssessment() {
-  $('#assessment-content').innerHTML = `
-    <div class="subhead"><h3>От требования до плана работ</h3></div>
+$('#assessment-content').innerHTML = `
+  <ol class="audit-steps">
+    <li data-reveal><h3>Согласование периметра</h3><p>Фиксируем объекты, участников, доступы и критерии оценки.</p></li>
+    <li data-reveal><h3>Обследование</h3><p>Проводим интервью, изучаем документы, журналы и показатели.</p></li>
+    <li data-reveal><h3>Оценка состояния</h3><p>Сверяем сведения с владельцами, определяем зрелость и риски.</p></li>
+    <li data-reveal><h3>План изменений</h3><p>Расставляем приоритеты, оцениваем эффект, ресурсы и бюджет.</p></li>
+  </ol>
+  <details class="method"><summary>Критерии оценки</summary>
+    <h3>Требования</h3><div id="requirement-picker"></div>
+    <h3>Оценка зрелости</h3>
+    <p>Проверим, насколько процессы описаны, соблюдаются и контролируются.</p>
+    <div class="grid two">${tiles(auditAreas)}</div>
+    <h3>Как обосновываем вывод</h3><p class="tag">Демонстрационная модель</p>
     <div class="path light-path">${assessmentPath.map((id) => nodeButton(id, nodes[id].type, 'path-node')).join('')}</div>
-    <div class="grid two assessment-grid">
-      <article class="panel"><h3>Какие требования проверим</h3><div class="pills" aria-label="Группа требований">${requirementGroups.map(([name], index) => `<button type="button" data-requirement="${index}" aria-pressed="${index === requirement}">${name}</button>`).join('')}</div>${nodeButton(requirementGroups[requirement][1])}</article>
-      <article class="panel"><h3>Согласование договора</h3><div class="pills" aria-label="Вариант процесса"><button data-compare="now" aria-pressed="${comparison === 'now'}">Текущий сценарий</button><button data-compare="after" aria-pressed="${comparison === 'after'}">Вариант после изменений</button></div>
-      <p>${comparison === 'now' ? 'Инициатор сверяет реквизиты вручную. При расхождении статус уточняется у владельца.' : 'СЭД передаёт статус и сверяет реквизиты по правилам. Сотрудник разбирает только исключения.'}</p>
-      <div class="stack">${tiles(comparison === 'now' ? ['contract', 'manual-check', 'erp'] : ['contract', 'exchange', 'recommend-contract'])}</div></article>
-    </div>
-    <div class="subhead"><h3>Как оцениваем зрелость</h3></div>
-    <ol class="maturity"><li>Не формализовано</li><li>Применяется частично</li><li>Регламентировано</li><li>Измеряется и контролируется</li></ol>
-    <div class="grid two">${auditAreas.map((id) => `<div class="maturity-card">${nodeButton(id)}<small>${nodes[id].fields['Демо-оценка зрелости']}</small></div>`).join('')}</div>
-    <div class="subhead"><h3>Что нужно менять</h3></div><div class="grid three">${tiles(recommendations)}</div>`;
+  </details>`;
+
+function renderRequirements() {
+  $('#requirement-picker').innerHTML = `<div class="pills" aria-label="Группа требований">${requirementGroups.map(([name], index) => `<button type="button" data-requirement="${index}" aria-pressed="${index === requirement}">${name}</button>`).join('')}</div>${nodeButton(requirementGroups[requirement][1])}`;
 }
-renderAssessment();
-$('#results-content').innerHTML = `<div class="tag">Демонстрационная модель</div><div class="grid three results-grid">${tiles(deliverables)}</div><div class="assistant-callout"><h3>Спросите карту</h3><button class="primary" data-action="assistant">Открыть ИИ-помощника</button></div>`;
+renderRequirements();
+$('#results-content').innerHTML = `<div class="editorial-list result-list">${renderEditorialRows(outputs)}</div>`;
 
 function relation(id) {
   if (!id.startsWith('link-')) return null;
@@ -513,7 +556,7 @@ function relation(id) {
   return {
     id, title: `Связь с веткой «${title}»`, type: 'Связь периметра',
     body: `${description}. Ветка объединяет объекты, которые будут проверяться в согласованном периметре.`,
-    fields: { Тип: 'Связь состава периметра', Откуда: 'Цифровой периметр', Куда: title, Владелец: 'Уточняется при обследовании', 'Для руководства': 'Показывает, к чему относится объект и какой контекст потребуется для оценки' },
+    fields: { Тип: 'Связь состава периметра', Откуда: 'Цифровой периметр', Куда: title, Владелец: 'Уточняется при обследовании' },
     links: ['perimeter', 'branch-' + key, ...ids],
   };
 }
@@ -522,7 +565,7 @@ function assistantMarkup() {
   const { question, answer, hasAnswer } = assistantState;
   return `<span class="tag">Демо-режим · ответы по данным примера</span>
     <h2 id="detail-title">ИИ-помощник по карте</h2>
-    <p>Задайте вопрос о договорах или доступе.</p>
+    <p>Задайте вопрос о составе периметра или доступе.</p>
     <div class="stack prompts">${scenarios.map((scenario, index) => `<button class="tile" data-question="${index}">${escape(scenario.question)}</button>`).join('')}</div>
     <form id="assistant-form"><label for="assistant-input">Ваш вопрос</label><div class="ask"><input id="assistant-input" name="question" type="text" required maxlength="300" value="${escape(question)}"><button class="primary" type="submit">Спросить</button></div></form>
     <div aria-live="polite">${hasAnswer ? `<article class="answer"><h3>Ответ по карте</h3><p>${answer ? escape(answer.text) : 'В демонстрационной карте нет данных для ответа. Выберите один из вопросов выше.'}</p>${answer ? `<div class="stack">${tiles(answer.links)}</div>${answer === scenarios[0] ? '<button class="text-btn spaced" data-action="role-map">Показать точки на карте</button>' : ''}` : ''}</article>` : ''}</div>`;
@@ -625,36 +668,19 @@ document.addEventListener('submit', (event) => {
   ask(new FormData(event.target).get('question'));
 });
 document.addEventListener('click', (event) => {
-  const target = event.target.closest('[data-open], [data-action], [data-layer], [data-requirement], [data-compare], [data-question]');
+  const target = event.target.closest('[data-open], [data-action], [data-requirement], [data-question]');
   if (!target) return;
   const { dataset } = target;
   if (dataset.open) open(dataset.open);
-  if (dataset.layer !== undefined) {
-    const index = Number(dataset.layer);
-    stepsShown = stepsShown === index + 1 ? index : index + 1;
-    renderLayers();
-    document.querySelector(`[data-layer="${index}"]`).focus({ preventScroll: true });
-  }
   if (dataset.requirement !== undefined) {
     requirement = Number(dataset.requirement);
-    renderAssessment();
+    renderRequirements();
     document.querySelector(`[data-requirement="${requirement}"]`).focus({ preventScroll: true });
-  }
-  if (dataset.compare) {
-    comparison = dataset.compare;
-    renderAssessment();
-    document.querySelector(`[data-compare="${comparison}"]`).focus({ preventScroll: true });
   }
   if (dataset.question !== undefined) ask(scenarios[Number(dataset.question)].question);
   switch (dataset.action) {
     case 'close': close(); break;
     case 'assistant': open('assistant'); break;
-    case 'route':
-      showRoute = !showRoute;
-      if (showRoute) for (const id of contractRoute) hiddenBranches.delete(branchOf(id));
-      renderBoard();
-      if (showRoute) $('#map-path').scrollIntoView({ block: 'center' });
-      break;
     case 'role-map':
       close();
       location.hash = '#map';
@@ -721,12 +747,41 @@ document.addEventListener('keydown', (event) => {
 });
 syncLocation();
 
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+if ('IntersectionObserver' in window) {
+  const reveal = new IntersectionObserver((entries) => {
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting) continue;
+      if (!reducedMotion.matches) {
+        target.animate(
+          [{ opacity: .35, transform: 'translateY(17px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 540, easing: 'cubic-bezier(.2,.7,.2,1)' },
+        );
+        if (target.id === 'map-board') target.classList.add('animate-links');
+      }
+      reveal.unobserve(target);
+    }
+  }, { threshold: .12 });
+  document.querySelectorAll('[data-reveal], #map-board').forEach((item) => reveal.observe(item));
+}
+
+if (!CSS.supports('animation-timeline: scroll()')) {
+  const progress = $('.scroll-progress i');
+  const updateProgress = () => {
+    const height = document.documentElement.scrollHeight - innerHeight;
+    progress.style.transform = `scaleX(${height > 0 ? Math.min(1, scrollY / height) : 0})`;
+  };
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+}
+
 </script>
 </head>
 <body>
-  <a class="skip" href="#business">К содержанию</a>
+  <a class="skip" href="#landscape">К содержанию</a>
   <header class="top">
-    <a class="brand" href="#home" aria-label="Юнипро — к началу">
+    <a class="brand" href="#home" aria-label="Юнипро. На главную">
       <svg class="brand-logo" viewBox="0 0 55 33" fill="#0078dc" aria-hidden="true">
         <path d="M37.7,8V0.3h-4.1V8c0,3.9,1.9,5.7,5.8,5.7h6.2V0.3h-4.1v9.8h-1.8C38.4,10.1,37.7,9.7,37.7,8z"/>
         <path d="M22.5,20.7v7.7h4.1v-7.7c0-3.9-1.9-5.7-5.8-5.7h-6.2v13.4h4.1v-9.8h1.8C21.8,18.6,22.5,19.1,22.5,20.7z"/>
@@ -740,39 +795,44 @@ syncLocation();
     <nav id="nav" aria-label="Разделы"></nav>
     <button class="outline" type="button" data-action="start">Режим показа</button>
   </header>
+  <div class="scroll-progress" aria-hidden="true"><i></i></div>
   <main>
     <section class="hero" id="home">
-      <div class="wrap hero-grid">
-        <div>
-          <h1>Цифровой <span>аудит <em>ИТ</em></span></h1>
-          <p class="lead">Сразу очертим периметр. Покажем, какие системы нужны бизнесу, во что обходится их поддержка и что имеет смысл изменить.</p>
-          <div class="actions"><button class="primary" data-action="start">Начать показ</button><a class="outline" href="#map">Открыть карту периметра</a></div>
+      <img class="hero-photo" src="https://upload.wikimedia.org/wikipedia/commons/d/d3/Shatura_power_station.jpg" alt="" fetchpriority="high">
+      <div class="wrap hero-layout">
+        <div class="hero-copy">
+          <h1>Предлагаем провести аудит ИТ «Юнипро»</h1>
+          <p class="lead">Определим периметр обследования, оценим системы, инфраструктуру и затраты на сопровождение. По итогам подготовим цифровую карту ИТ и план изменений.</p>
+          <div class="actions"><a class="primary" href="#landscape">Что войдёт в аудит</a><a class="outline" href="#results">Смотреть результаты</a></div>
         </div>
-        <div class="hero-graphic" role="group" aria-label="Пример цифрового периметра">
-          <div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div>
-          <button class="graphic-core" type="button" data-open="perimeter" aria-label="Открыть цифровой периметр"><i></i><i></i><i></i></button>
-          <button class="signal s1" type="button" data-open="contract">Бизнес</button>
-          <button class="signal s2" type="button" data-open="edms">Системы</button>
-          <button class="signal s3" type="button" data-open="server">Инфраструктура</button>
-          <button class="signal s4" type="button" data-open="database">Данные</button>
-        </div>
+        <a class="hero-credit" href="#photos">Шатурская ГРЭС</a>
       </div>
     </section>
-    <section class="section wrap" id="business">
-      <div class="section-head"><h2>Бизнес «Юнипро»</h2></div>
-      <div id="business-content"></div>
-    </section>
-    <section class="section pale" id="landscape">
+    <section class="section" id="landscape">
       <div class="wrap">
-        <div class="section-head"><h2>ИТ-ландшафт</h2><p>На примере договора покажем, какие системы решают задачи бизнеса и на чём эти системы работают.</p></div>
-        <div class="tag">Демонстрационная модель</div>
-        <div class="layers" id="layers"></div>
-        <div class="ribbon" id="cross-layers"></div>
+        <div class="section-head editorial-head" data-reveal><h2>Состав аудита</h2><p>На старте согласуем площадки, процессы и системы, которые войдут в периметр. Предлагаем четыре блока обследования.</p></div>
+        <div id="audit-scope" class="editorial-list"></div>
+      </div>
+    </section>
+    <section class="section gallery-section" id="business" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <div class="section-head editorial-head" data-reveal><h2 id="gallery-title">Площадки «Юнипро»</h2><p>В состав компании входят пять тепловых электростанций. Перечень площадок для обследования согласуем на установочной встрече.</p></div>
+        <div class="photo-grid">
+          <figure data-reveal>
+            <div class="photo-frame"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c6/%D0%A1%D1%83%D1%80%D0%B3%D1%83%D1%82%D1%81%D0%BA%D0%B0%D1%8F_%D0%93%D0%A0%D0%AD%D0%A1-2_-_panoramio_(1).jpg" alt="Производственные корпуса и трубы Сургутской ГРЭС № 2" loading="lazy" decoding="async"></div>
+            <figcaption><button class="text-btn" type="button" data-open="surgut">Сургутская ГРЭС № 2</button><span>Югра</span></figcaption>
+          </figure>
+          <figure data-reveal>
+            <div class="photo-frame"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Beryozovskaya_GRES.jpg" alt="Промышленная площадка Берёзовской ГРЭС" loading="lazy" decoding="async"></div>
+            <figcaption><button class="text-btn" type="button" data-open="bereza">Берёзовская ГРЭС</button><span>Красноярский край</span></figcaption>
+          </figure>
+        </div>
+        <button class="outline all-sites" type="button" data-open="company">Все площадки</button>
       </div>
     </section>
     <section class="section map-section" id="map">
       <div class="wrap">
-        <div class="section-head"><h2>Карта периметра</h2><p>От автоматизированных и ручных операций до конкретной системы, СУБД и документа.</p></div>
+        <div class="section-head editorial-head" data-reveal><h2>Цифровой периметр</h2><p>На карте свяжем процессы, системы, обмены данными, инфраструктуру и документы. Откройте ветку или связь, чтобы увидеть состав карты.</p></div>
         <div class="map-tools">
           <div class="tag">Демонстрационная модель</div>
           <label class="sr" for="map-search">Поиск по карте</label><input id="map-search" type="search" placeholder="Поиск по карте">
@@ -782,24 +842,28 @@ syncLocation();
         <div id="map-filters" hidden></div>
         <div id="map-results" aria-live="polite" hidden></div>
         <div class="map-board" id="map-board"></div>
-        <div id="map-path" hidden></div>
-        <div class="map-caption"><button class="outline" type="button" data-action="route">Проследить путь договора</button></div>
       </div>
     </section>
     <section class="section wrap" id="assessment">
-      <div class="section-head"><h2>Оценка и рекомендации</h2><p>Система упрощает процесс или усложняет работу? Проверим по требованиям и данным.</p></div>
-      <div class="tag">Демонстрационная модель</div>
+      <div class="section-head editorial-head" data-reveal><h2>Как проведём аудит</h2><p>Выводы подтвердим данными, документами и результатами обследования. Для каждого предложения укажем основание и способ проверки результата.</p></div>
       <div id="assessment-content"></div>
     </section>
     <section class="section pale" id="results">
       <div class="wrap">
-        <div class="section-head"><h2>Результаты аудита</h2><p>Цифровая карта, реестр рисков и план мероприятий с бюджетными оценками.</p></div>
+        <div class="section-head editorial-head" data-reveal><h2>Результаты аудита</h2><p>Передадим комплект материалов для планирования изменений и оценки затрат.</p></div>
         <div id="results-content"></div>
-        <div class="closing"><h3>Согласовать периметр обследования</h3><button class="primary" data-open="project-plan">Открыть план</button></div>
+        <div class="closing" data-reveal><div><h3>Согласование периметра</h3><p>На первой встрече определим площадки, участников и перечень исходных данных.</p></div><button class="primary" data-open="project-plan">Открыть план работ</button></div>
       </div>
     </section>
   </main>
-  <footer class="wrap footer"><strong>1С-КСУ · Предложение для «Юнипро»</strong><button class="text-btn" data-open="sources">Источники</button><a href="#home">Наверх</a></footer>
+  <footer class="wrap footer" id="photos">
+    <div class="footer-nav"><strong>1С-КСУ · Предложение для «Юнипро»</strong><button class="text-btn" data-open="sources">Источники</button><a href="#home">Наверх</a></div>
+    <details class="photo-credits"><summary>Авторы фотографий</summary><ul>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Shatura_power_station.jpg">Шатурская ГРЭС</a> · kishjar? · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Сургутская_ГРЭС-2_-_panoramio_(1).jpg">Сургутская ГРЭС № 2</a> · Александр Попрыгин · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Beryozovskaya_GRES.jpg">Берёзовская ГРЭС</a> · Tim18 · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
+    </ul><p>Кадрирование при отображении.</p></details>
+  </footer>
   <aside class="presenter" id="presenter" aria-label="Управление показом" hidden></aside>
   <dialog id="detail" class="detail" aria-labelledby="detail-title">
     <div class="detail-inner"><div class="detail-top"><nav id="crumbs" aria-label="Путь к объекту"></nav><button class="icon" data-action="close" aria-label="Закрыть карточку">×</button></div><div id="detail-content"></div></div>
