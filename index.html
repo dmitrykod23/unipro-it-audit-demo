@@ -189,7 +189,7 @@ p { line-height: 1.6; }
 .icon { width: 43px; padding: .25rem; font-size: 1.4rem; }
 .text-btn { border: 0; padding: .15rem 0; background: transparent; color: var(--blue); text-align: left; font-weight: 700; }
 .text-btn:hover { text-decoration: underline; }
-.hero { color: white; background: var(--navy); }
+.hero, .map-section { color: white; background: var(--navy); }
 .hero { position: relative; isolation: isolate; overflow: hidden; background: #102b46; }
 .hero-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 52%; animation: photo-arrival 7.5s cubic-bezier(.15,.55,.3,1) both; }
 .hero::before { content: ""; position: absolute; z-index: -1; inset: 0; background: radial-gradient(ellipse at 75% 48%, #124b686d, transparent 46%), linear-gradient(90deg, #061725f4 0%, #081a2ae9 25%, #081b2fa3 57%, #081b2f53 91%), linear-gradient(0deg, #061627c7, transparent 49%); }
@@ -200,7 +200,7 @@ p { line-height: 1.6; }
 .hero h1 { font-size: clamp(3rem, 6.4vw, 6.75rem); line-height: .995; font-weight: 750; letter-spacing: -.072em; max-width: 13ch; }
 .lead { color: #edf5ff; font-size: clamp(1rem, 1.55vw, 1.22rem); max-width: 48ch; margin-top: 23px; }
 .actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 26px; }
-.hero .outline { border-color: #80a5c4; }
+.hero .outline, .map-section .outline { border-color: #80a5c4; }
 .hero .primary, .hero .outline { border-radius: 40px; min-height: 48px; padding-inline: 1.2rem; }
 .hero .primary { color: #0e2e4a; background: #f5faff; }
 .hero .primary:hover { background: #cdeaff; }
@@ -299,6 +299,8 @@ h2 { font-size: clamp(2.05rem, 4.25vw, 4.2rem); line-height: 1.02; font-weight: 
 @keyframes scroll-track { to { transform: scaleX(1); } }
 @keyframes photo-arrival { from { transform: scale(1.105); } to { transform: scale(1.014); } }
 @keyframes copy-arrival { from { transform: translateY(15px); opacity: .35; } to { transform: none; opacity: 1; } }
+@keyframes draw-link { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.map-section .section-head > p { color: #c9e0f1; }
 .business-grid { display: grid; grid-template-columns: 1.18fr 1fr 1fr; gap: 13px; }
 .feature, .panel, .layer, .maturity-card { padding: clamp(15px, 2.3vw, 27px); border: 1px solid var(--edge); border-radius: 16px; background: white; }
 .feature { background: #e4f1fb; }
@@ -324,53 +326,78 @@ h2 { font-size: clamp(2.05rem, 4.25vw, 4.2rem); line-height: 1.02; font-weight: 
 .layer-content { padding: 0 18px 15px; }
 .layer-content p { margin-bottom: 8px; color: var(--muted); }
 .ribbon { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
-/* Architecture view */
-.map-section { color: var(--ink); background: #edf3f7; border-block: 1px solid var(--edge); }
-.map-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.map-section { background: radial-gradient(ellipse at 49% 55%, #123956 0%, #08192b 64%, #061423 100%); }
+.map-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
 .map-tools .tag { margin-right: auto; }
-input[type="search"], input[type="text"] { border: 1px solid #8da7bd; color: var(--ink); background: white; border-radius: 9px; min-height: 44px; padding: 8px 12px; min-width: 0; }
-.filter-options { display: flex; gap: 8px 20px; flex-wrap: wrap; padding: 12px 0; font-size: var(--text-small); }
-.filter-options label { display: flex; gap: 6px; align-items: center; min-height: 32px; }
-#map-results, #map-route { margin-top: 16px; padding: 16px; border: 1px solid var(--edge); border-radius: 12px; background: white; }
-#map-results p { margin-bottom: 8px; }
-.route-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-#map-route p { margin-top: 8px; color: var(--muted); font-size: var(--text-small); }
-.route-track { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); list-style: none; padding: 0; gap: 8px; margin: 16px 0 0; counter-reset: route; }
+input[type="search"], input[type="text"] { border: 1px solid #8da7bd; color: var(--ink); background: white; border-radius: 9px; min-height: 43px; padding: .5rem .75rem; min-width: 0; }
+.filter-options { display: flex; gap: .5rem 1.3rem; flex-wrap: wrap; padding: 12px 0; font-size: .92rem; }
+.filter-options .text-btn, .map-section .text-btn { color: #ade1ff; }
+#map-results, #map-route { padding: 15px; margin-top: 12px; background: #112d47; border: 1px solid #6c94b8; border-radius: 14px; }
+#map-results p { margin-bottom: 9px; }
+.route-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 9px; }
+#map-route p { margin-top: 6px; color: #d3e6f4; font-size: var(--text-small); }
+.route-track { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); list-style: none; padding: 0; gap: 6px; margin: 12px 0 0; counter-reset: route; }
 .route-track li { min-width: 0; counter-increment: route; }
-.route-track button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; height: 100%; border: 1px solid var(--edge); border-radius: 8px; background: #f5f8fa; color: var(--ink); padding: 8px; text-align: left; font-size: var(--text-small); font-weight: 650; }
-.route-track button::before { content: counter(route, decimal-leading-zero); font-variant-numeric: tabular-nums; color: var(--blue); }
-.route-track button:hover, .route-track [aria-current="step"] { border-color: var(--blue); background: #e6f2fb; }
-.map-board { display: grid; gap: 24px; margin-top: 16px; padding: clamp(16px, 3vw, 32px); background: white; border: 1px solid var(--edge); border-radius: 16px; }
-.map-scope { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px; background: #edf5fc; border: 1px solid #c6dbee; border-radius: 10px; }
-.map-scope .outline { flex-shrink: 0; background: white; }
-.map-scope p, .map-group > p, .map-empty { color: var(--muted); margin-top: 4px; }
-.map-layout { display: grid; gap: 24px; }
-.map-layout.has-shared { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
-.map-main { display: grid; align-content: start; gap: 24px; }
-.map-group { min-width: 0; }
-.map-group > h3 { margin-bottom: 12px; }
-.map-group > p { margin-top: -6px; margin-bottom: 12px; font-size: var(--text-small); }
-.map-shared { align-self: stretch; padding: 16px; background: #f3f6f9; border-radius: 10px; }
-.map-stack { display: grid; gap: 8px; }
-.map-main .map-stack { position: relative; padding-left: 16px; }
-.map-main .map-stack::before { content: ""; position: absolute; top: 24px; bottom: 24px; left: 3px; border-left: 1px solid #8eaac2; }
-.map-main .map-stack .branch::before { content: ""; position: absolute; top: 29px; right: 100%; width: 14px; border-top: 1px solid #8eaac2; }
-.branch { position: relative; min-width: 0; border: 1px solid var(--edge); border-radius: 8px; background: white; transition: background .16s, border-color .16s; }
-.branch:hover, .branch:focus-within { border-color: #8caecc; }
-.branch.route-active { border-color: var(--blue); background: #e9f4ff; }
-.branch-title { display: grid; grid-template-columns: minmax(0, 1fr) auto 18px; align-items: center; gap: 8px; min-height: 60px; padding: 10px 12px; font-size: var(--text-body); line-height: 1.35; list-style: none; cursor: pointer; }
+.route-track button { display: flex; align-items: center; gap: 7px; width: 100%; min-height: 46px; height: 100%; border: 1px solid #78a8c77d; border-radius: 8px; background: #183b58; color: #f2faff; padding: 6px 8px; text-align: left; font-size: var(--text-small); font-weight: 700; }
+.route-track button::before { content: counter(route, decimal-leading-zero); font-variant-numeric: tabular-nums; color: #a9d8ee; }
+.route-track button:hover, .route-track [aria-current="step"] { border-color: #9af4ed; background: #23536a; }
+.perimeter-boundary { color: #f2faff; background: #102b449c; border-color: #6fa7cc6e; }
+.perimeter-boundary > summary:hover { color: #aef5fb; }
+.perimeter-boundary > summary::after { color: #b7eeff; border-color: #6fa7cc90; }
+.perimeter-boundary[open] > summary { border-color: #6fa7cc6e; }
+.perimeter-boundary .tile { color: #edf9ff; background: #1b435e; border-color: #6fa7cc6e; }
+.perimeter-boundary .tile:hover { background: #275776; }
+.perimeter-boundary .method-intro { color: #cce3f2; font-size: var(--text-small); }
+.map-board { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .72fr) minmax(0, 1fr); grid-template-areas: "lt t rt" "lm c rm" "lb b rb"; align-items: center; gap: 16px 54px; margin-top: 18px; padding: clamp(14px, 2.45vw, 35px); border: 1px solid #91c9ef46; border-radius: 24px; background: radial-gradient(ellipse at center, #0e668c62, transparent 61%), radial-gradient(ellipse at 4% 5%, #2364a84e, transparent 44%), radial-gradient(ellipse at 95% 100%, #137d8058, transparent 45%), #091e34; box-shadow: inset 0 1px 0 #e1fbff16, 0 22px 65px #00101e80; }
+.map-board::before { position: absolute; z-index: -1; inset: 0; content: ""; border-radius: inherit; background-image: linear-gradient(#a7dcf71a 1px, transparent 1px), linear-gradient(90deg, #a7dcf71a 1px, transparent 1px); background-size: 30px 30px; mask-image: radial-gradient(ellipse, #000 22%, transparent 81%); }
+.map-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.wire { fill: none; stroke: #6bbadead; stroke-width: 1.5; pointer-events: none; }
+.animate-links .wire { stroke-dasharray: 1; animation: draw-link 700ms ease-out both; }
+.wire-hit { fill: none; stroke: transparent; stroke-width: 18; pointer-events: stroke; cursor: pointer; }
+.wire-signal { fill: none; stroke: #a7fffc; stroke-width: 3.2; stroke-linecap: round; pointer-events: none; visibility: hidden; }
+.wire-port { fill: #b6f4ff; pointer-events: none; }
+.map-lines .is-linked .wire, .map-lines .route-active .wire, .map-lines g:focus-visible .wire { stroke: #9df9f9; stroke-width: 2.6; }
+.map-lines .is-linked .wire-signal { visibility: visible; stroke-dasharray: .065 .935; animation: link-signal 1.35s linear infinite; }
+@keyframes link-signal { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.branch, .map-core { position: relative; z-index: 1; }
+.branch { min-width: 0; padding: 14px 15px 11px; background: linear-gradient(127deg, #8cb4e12a, #2d5a7929 47%, #54d6df21), #102b459c; color: #f2faff; border: 1px solid #7ab9e365; border-radius: 16px; box-shadow: inset 0 1px 0 #d9f6fc24, inset 0 -1px 0 #b5ffff17, 0 12px 34px #04122177; backdrop-filter: blur(12px) saturate(135%); transition: border-color .2s, box-shadow .22s; }
+.branch.is-linked, .branch.route-active, .branch:focus-within { border-color: #8fefee; box-shadow: inset 0 1px 0 #d9f6fc53, 0 0 22px #42c8ee2c, 0 12px 34px #04122177; }
+.branch[data-position="left-top"] { grid-area: lt; }.branch[data-position="left-mid"] { grid-area: lm; }.branch[data-position="left-bottom"] { grid-area: lb; }.branch[data-position="top"] { grid-area: t; }.branch[data-position="right-top"] { grid-area: rt; }.branch[data-position="right-mid"] { grid-area: rm; }.branch[data-position="right-bottom"] { grid-area: rb; }.branch[data-position="bottom"] { grid-area: b; }
+.branch-title, .branch-item, .branch-link { display: block; border: 0; padding: 0; background: transparent; color: inherit; width: 100%; text-align: left; }
+.branch-title { display: grid; grid-template-columns: 7px minmax(0, 1fr) auto 22px; align-items: center; gap: 8px; min-height: 37px; font-weight: 750; font-size: var(--text-body); cursor: pointer; list-style: none; }
+.branch-count { color: #c2e9fa; font-size: var(--text-small); font-variant-numeric: tabular-nums; }
 .branch-title::-webkit-details-marker { display: none; }
-.branch-title small { display: block; margin-top: 3px; color: var(--muted); font-size: var(--text-small); }
-.branch-count { min-width: 24px; padding: 2px 4px; border-radius: 4px; background: #edf3f8; color: var(--muted); text-align: center; font-size: var(--text-small); font-variant-numeric: tabular-nums; }
-.branch-indicator, .row-caret { justify-self: center; width: 8px; height: 8px; border: solid var(--blue); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
-.branch[open] .branch-indicator { transform: rotate(225deg); }
-.branch-items { margin: 0 12px 8px; border-top: 1px solid var(--edge); }
-.branch-item, .branch-link { display: block; padding: 8px; min-height: 44px; border: 0; background: transparent; color: var(--ink); text-align: left; font-size: var(--text-small); font-weight: 650; }
-.branch-item { width: 100%; }
-.branch-item + .branch-item, .branch-actions { border-top: 1px solid var(--edge); }
-.branch-item:hover, .branch-link:hover { background: #edf5fc; }
-.branch-actions { display: flex; flex-wrap: wrap; }
-.branch-link { color: var(--blue); }
+.branch-title::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #81ddf7; box-shadow: 0 0 11px #4cd8fd80; }
+.branch-indicator { display: grid; place-items: center; width: 22px; height: 22px; border: 1px solid #9de0ef65; border-radius: 50%; color: #c8eff6; }
+.branch-indicator::before, .branch-indicator::after { content: ""; grid-area: 1 / 1; width: 9px; height: 1px; background: currentColor; }
+.branch-indicator::after { transform: rotate(90deg); }
+.branch[open] .branch-indicator::after { display: none; }
+.branch-title:hover, .branch-link:hover { color: #aeffff; text-decoration: underline; }
+.branch-items { display: grid; gap: 2px; margin-top: 7px; }
+.branch[open] .branch-items { animation: copy-arrival .24s ease-out; }
+.branch-item, .branch-link { font-size: .82rem; font-weight: 650; min-height: 25px; }
+.branch-item { color: #d3e9f8; padding: 3px 6px; margin-inline: -6px; width: calc(100% + 12px); border-radius: 5px; }
+.branch-item:hover { color: #fff; background: #63bcdf33; }
+.branch-link { font-size: .72rem; margin-top: 5px; color: #c1ddea; border-top: 1px solid #b5e3fc39; padding-top: 5px; }
+.map-core { grid-area: c; justify-self: center; width: min(100%, 186px); aspect-ratio: 1; border-radius: 50%; border: 1px solid #a1eaffbb; color: white; background: radial-gradient(ellipse at 33% 16%, #70c4e65e, transparent 54%), radial-gradient(circle at 53% 80%, #126f9d, #0b3156 72%); box-shadow: inset 0 0 31px #64e7ed38, 0 0 42px #58cadd57; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 7px; text-align: center; transition: box-shadow .22s; }
+.map-core:hover, .map-core:focus-visible { box-shadow: inset 0 0 31px #64e7ed50, 0 0 44px #85edff9e; }
+.core-ring { position: absolute; inset: -10px; border-radius: 50%; border: 1px dashed #a3edff7a; pointer-events: none; }
+.core-ring::before { content: ""; position: absolute; inset: -8px; border-radius: inherit; border: 1px solid #a3edff3b; }
+.core-orbits { position: absolute; inset: -16%; pointer-events: none; opacity: .8; }
+.core-orbits i { position: absolute; inset: 0; border: 1px solid #9ae9f390; border-radius: 50%; transform: rotate(var(--orbit-angle)) scaleY(.65); }
+.core-orbits i::after { content: ""; position: absolute; width: 6px; height: 6px; right: 12%; top: 14%; border-radius: 50%; background: #d3ffff; box-shadow: 0 0 10px 2px #6ae7ff9c; }
+.core-orbits i:nth-child(1) { --orbit-angle: 18deg; --orbit-speed: 3.8s; }
+.core-orbits i:nth-child(2) { --orbit-angle: 79deg; --orbit-speed: 4.4s; }
+.core-orbits i:nth-child(3) { --orbit-angle: 140deg; --orbit-speed: 4.9s; }
+.animate-links .core-orbits i { animation: core-orbit var(--orbit-speed) linear; }
+@keyframes core-orbit {
+  from { transform: rotate(var(--orbit-angle)) scaleY(.65); }
+  to { transform: rotate(calc(var(--orbit-angle) + 360deg)) scaleY(.65); }
+}
+.map-core strong { line-height: 1.05; font-size: clamp(1rem, 1.75vw, 1.6rem); }
+.map-core small { font-size: .65rem; letter-spacing: .17em; }
+.core-icon { width: 39px; height: 35px; }
+.map-caption { display: flex; justify-content: flex-end; align-items: center; margin-top: 12px; font-size: .88rem; color: #e4f3ff; }
 .path { display: flex; flex-wrap: wrap; gap: 7px; }
 .path-node { border: 1px solid #80a9ca; color: #0b3156; background: #e9f4fd; padding: .55rem .7rem; border-radius: 8px; font-weight: 650; text-align: left; }
 .path-node:hover { background: #c6e7ff; }
@@ -421,8 +448,6 @@ input[type="search"], input[type="text"] { border: 1px solid #8da7bd; color: var
 .detail-row strong { display: block; font-size: var(--text-body); font-weight: 650; }
 .detail-row small { display: block; margin-top: 3px; color: var(--muted); font-size: var(--text-small); line-height: 1.4; }
 .row-caret { transform: rotate(-45deg); }
-.perimeter-detail section > p { margin-bottom: 12px; color: var(--muted); }
-.detail-extra.method { margin: 0; }
 .license-chart { padding: 13px; background: white; border: 1px solid var(--edge); border-radius: 12px; }
 .license-head, .license-metric { display: flex; align-items: center; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; }
 .license-head h3 { margin: 0; }
@@ -442,6 +467,7 @@ input[type="search"], input[type="text"] { border: 1px solid #8da7bd; color: var
   .top nav { gap: 10px; }
   .brand { gap: 9px; }
   .brand-partner { padding-left: 9px; }
+  .map-board { gap: 9px 23px; }
   .route-track { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 740px) {
@@ -456,7 +482,11 @@ input[type="search"], input[type="text"] { border: 1px solid #8da7bd; color: var
   .section-head, .business-grid { grid-template-columns: 1fr; }
   .section-head { gap: 12px; }
   .grid.three, .ribbon { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .map-layout.has-shared { grid-template-columns: 1fr; }
+  .map-board { display: flex; flex-direction: column; align-items: stretch; }
+  .map-core { align-self: center; width: 139px; }
+  .map-lines { display: none; }
+  .branch { width: 100%; }
+  .branch-item, .branch-link { min-height: 32px; }
   .assistant-callout, .closing { align-items: flex-start; flex-direction: column; }
   .audit-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .audit-steps li:nth-child(2)::after { display: none; }
@@ -471,6 +501,7 @@ input[type="search"], input[type="text"] { border: 1px solid #8da7bd; color: var
   .wrap { width: calc(100% - 28px); }
   .grid.three, .grid.two, .ribbon { grid-template-columns: 1fr; }
   .map-tools input { flex: 1 1 100%; }
+  .map-caption { align-items: flex-start; flex-direction: column; }
   .brand-logo { width: 50px; }
   .presenter { gap: 3px; }
   .presenter .primary, .presenter .outline, .presenter .icon { padding: .4rem; width: auto; font-size: .76rem; }
@@ -479,15 +510,17 @@ input[type="search"], input[type="text"] { border: 1px solid #8da7bd; color: var
   .photo-grid figure:first-child { margin-bottom: 0; }
   .audit-steps { grid-template-columns: 1fr; gap: 3px; }
   .audit-steps li::after { display: none; }
+  .core-orbits { inset: -10%; }
   .project-calendar, .detail .project-calendar, .input-list, .maturity-scale { grid-template-columns: 1fr; }
   .route-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .detail-facts > div { grid-template-columns: 1fr; gap: 4px; }
-  .map-scope { flex-direction: column; align-items: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero-photo, .hero-copy, .detail[open], .audit-steps.animate-steps li::after { animation: none; }
-  .photo-grid img, .round-open, .branch { transition: none; }
+  .hero-photo, .hero-copy, .detail[open], .animate-links .wire, .map-lines .is-linked .wire-signal,
+  .animate-links .core-orbits i, .audit-steps.animate-steps li::after, .branch[open] .branch-items { animation: none; }
+  .map-lines .is-linked .wire-signal { visibility: hidden; }
+  .photo-grid img, .round-open, .branch, .map-core { transition: none; }
   .scroll-progress { display: none; }
 }
 
@@ -521,7 +554,7 @@ function add(id, title, type, body, links = [], options = {}) {
 for (const [id, title, body, , links] of branches) add('branch-' + id, title, 'Ветка карты', body, links);
 const boundaryItems = ['scope-sites', 'scope-objects', 'scope-evidence', 'scope-approval'];
 const repairRoute = ['repairs', 'erp', 'exchange', 'platform', 'database', 'server'];
-add('perimeter', 'Периметр аудита «Юнипро»', 'Обзор карты', 'На установочной встрече согласуем, какие площадки, процессы и системы обследуем. По итогам соберём карту объектов с их владельцами, зависимостями и документами.', [...boundaryItems, ...branches.map(([id]) => 'branch-' + id)], { planned: true });
+add('perimeter', 'Цифровой периметр «Юнипро»', 'Обзор карты', 'На установочной встрече согласуем, какие площадки, процессы и системы обследуем. Карта показывает, как связываются объекты и материалы проверки.', [...boundaryItems, ...branches.map(([id]) => 'branch-' + id)], { fields: { 'В карте': 'Процессы, приложения, интеграции, инфраструктура, доступ, сопровождение и мероприятия', 'Границы': 'Согласуются с заказчиком' } });
 add('scope-sites', 'Площадки и подразделения', 'Границы обследования', 'Согласуем перечень площадок и подразделений. Для каждой позиции определим процессы, владельцев и используемые сервисы.', ['company', 'generation', 'repairs', 'finance', 'people'], { planned: true, fields: { 'Что фиксируем': 'Площадка, подразделение, процесс и ответственный', 'Как подтверждаем': 'Сверяем перечень с участниками установочной встречи' } });
 add('scope-objects', 'Системы и зависимости', 'Границы обследования', 'Уточним состав приложений, интеграций, систем хранения данных и инфраструктуры. Отметим общие сервисы и зависимости между площадками.', ['branch-applications', 'branch-integrations', 'branch-platforms', 'branch-infrastructure'], { planned: true, fields: { 'Что фиксируем': 'Владелец, назначение, размещение, обмены и зависимые процессы', 'Как подтверждаем': 'Сверяем реестры, схемы и сведения команд сопровождения' } });
 add('scope-evidence', 'Источники и доступы', 'Границы обследования', 'Определим документы, журналы и показатели для каждого направления. Согласуем, как команда получит сведения и кто подтвердит их актуальность.', ['audit-inputs', 'passport', 'exchange-spec', 'service-level'], { planned: true, fields: { 'Что фиксируем': 'Источник, ответственный, период наблюдения и порядок доступа', 'Как подтверждаем': 'Сопоставляем документы с фактическими данными и интервью' } });
@@ -714,6 +747,7 @@ let assistantState = { question: '', answer: null, hasAnswer: false };
 const hiddenBranches = new Set();
 let linksVisible = true;
 let filtersOpen = false;
+let boardFrame;
 let routeTimer;
 let routeStep = -1;
 let routeReversed = false;
@@ -754,64 +788,59 @@ function renderEditorialRows(items) {
   </button>`).join('');
 }
 $('#audit-scope').innerHTML = renderEditorialRows(scope);
-const architecture = [
-  ['business', 'Выработка энергии, ремонты, топливо, охрана труда, финансы и кадры'],
-  ['applications', 'Системы учёта, электронный документооборот и портал'],
-  ['platforms', 'Базы данных, операционные системы и серверы приложений'],
-  ['infrastructure', 'Серверы, хранилища, виртуализация и каналы связи'],
-];
-const sharedLayers = [
-  ['integrations', 'Обмен данными между системами'],
-  ['protection', 'Права пользователей и меры защиты'],
-  ['services', 'Поддержка, лицензии и уровень сервиса'],
-  ['development', 'Возможности применения ИИ и план изменений'],
-];
-const boundaryDescriptions = [
-  'Какие станции и подразделения включим в аудит',
-  'Какие системы, сервисы и обмены охватим',
-  'Какие документы и данные нужны и кто предоставит доступ',
-  'Насколько глубоко обследуем объекты и как согласуем изменения',
-];
-
-function renderBranch([id, description], expandedBranch) {
-  if (hiddenBranches.has(id)) return '';
-  const branch = branches.find(([key]) => key === id);
-  const [, title, , , ids] = branch;
-  return `<details class="branch" name="perimeter-branches" data-map-branch="${id}" id="branch-card-${id}"${expandedBranch === id ? ' open' : ''}>
-    <summary class="branch-title"><span><strong>${escape(title)}</strong><small>${escape(description)}</small></span><span class="branch-count" aria-label="Объектов в ветке ${ids.length}">${ids.length}</span><span class="branch-indicator" aria-hidden="true"></span></summary>
-    <div class="branch-items">
-      ${tiles(ids, 'branch-item')}
-      <div class="branch-actions">
-        ${nodeButton('branch-' + id, 'Состав ветки', 'branch-link')}
-        ${linksVisible ? nodeButton(branchLink(branch), 'Связь с периметром', 'branch-link') : ''}
-      </div>
-    </div>
-  </details>`;
-}
+$('#map-boundary').innerHTML = tiles(boundaryItems);
+$('#map-layers').innerHTML = tiles(['branch-applications', 'branch-platforms', 'branch-infrastructure']);
+$('#map-crosscutting').innerHTML = tiles(['branch-integrations', 'branch-protection', 'branch-services', 'branch-development']);
 
 function renderBoard() {
-  $('#map-filters').innerHTML = `<div class="filter-options">${branches.map(([id, title]) => `<label><input type="checkbox" data-branch="${id}" ${hiddenBranches.has(id) ? '' : 'checked'}> ${title}</label>`).join('')}<label><input type="checkbox" id="link-filter" ${linksVisible ? 'checked' : ''}> Карточки связей</label><button class="text-btn" data-action="reset">Сбросить фильтры</button></div>`;
+  $('#map-filters').innerHTML = `<div class="filter-options">${branches.map(([id, title]) => `<label><input type="checkbox" data-branch="${id}" ${hiddenBranches.has(id) ? '' : 'checked'}> ${title}</label>`).join('')}<label><input type="checkbox" id="link-filter" ${linksVisible ? 'checked' : ''}> Связи периметра</label><button class="text-btn" data-action="reset">Сбросить фильтры</button></div>`;
   $('#map-filters').hidden = !filtersOpen;
   const board = $('#map-board');
   const expandedBranch = board.querySelector('.branch[open]')?.dataset.mapBranch;
-  const [business, ...layers] = architecture;
-  const processes = renderBranch(business, expandedBranch);
-  const levels = layers.map((layer) => renderBranch(layer, expandedBranch)).join('');
-  const shared = sharedLayers.map((layer) => renderBranch(layer, expandedBranch)).join('');
   board.innerHTML = `
-    <div class="map-scope">
-      <div><h3>Границы обследования</h3><p>Согласуем площадки, системы, источники данных и объём работ.</p></div>
-      ${nodeButton('perimeter', 'Посмотреть границы', 'outline')}
-    </div>
-    <div class="map-layout${shared && (processes || levels) ? ' has-shared' : ''}">
-      ${processes || levels ? `<div class="map-main">
-        ${processes ? `<section class="map-group"><h3>Процессы компании</h3>${processes}</section>` : ''}
-        ${levels ? `<section class="map-group"><h3>Три уровня ИТ</h3><div class="map-stack">${levels}</div></section>` : ''}
-      </div>` : ''}
-      ${shared ? `<section class="map-group map-shared"><h3>Связи и сопровождение</h3><p>Рассматриваем на каждом уровне ИТ.</p><div class="map-stack">${shared}</div></section>` : ''}
-      ${!processes && !levels && !shared ? '<p class="map-empty">Выберите направления в фильтрах, чтобы увидеть объекты карты.</p>' : ''}
-    </div>`;
+    <svg id="map-lines" class="map-lines" role="group" aria-label="Связи веток"></svg>
+    <button class="map-core" type="button" data-open="perimeter" aria-haspopup="dialog"><span class="core-ring" aria-hidden="true"></span><span class="core-orbits" aria-hidden="true"><i></i><i></i><i></i></span><span class="core-icon" aria-hidden="true"><i></i><i></i><i></i></span><strong>Цифровой<br>периметр</strong><small>ЮНИПРО</small></button>
+    ${branches.filter(([id]) => !hiddenBranches.has(id)).map((branch) => {
+      const [id, title, , placement, ids] = branch;
+      return `<details class="branch" name="perimeter-branches" data-map-branch="${id}" data-position="${placement}" id="branch-card-${id}"${expandedBranch === id ? ' open' : ''}>
+        <summary class="branch-title"><span>${escape(title)}</span><span class="branch-count" aria-label="Объектов в ветке ${ids.length}">${ids.length}</span><span class="branch-indicator" aria-hidden="true"></span></summary>
+        <div class="branch-items">
+          ${tiles(ids, 'branch-item')}
+          ${nodeButton('branch-' + id, 'Состав ветки', 'branch-link')}
+          ${linksVisible ? nodeButton(branchLink(branch), 'Связь с периметром', 'branch-link') : ''}
+        </div>
+      </details>`;
+    }).join('')}`;
   renderSearch();
+  scheduleLines();
+}
+
+function scheduleLines() {
+  cancelAnimationFrame(boardFrame);
+  boardFrame = requestAnimationFrame(drawLines);
+}
+
+function drawLines() {
+  const svg = $('#map-lines');
+  const board = $('#map-board').getBoundingClientRect();
+  if (!svg || !linksVisible || !board.width) return;
+  const core = $('.map-core').getBoundingClientRect();
+  const cx = core.left + core.width / 2 - board.left;
+  const cy = core.top + core.height / 2 - board.top;
+  svg.setAttribute('viewBox', `0 0 ${board.width} ${board.height}`);
+  svg.innerHTML = branches.filter(([id]) => !hiddenBranches.has(id)).map((branch) => {
+    const [id, title, , placement] = branch;
+    const box = $('#branch-card-' + id).getBoundingClientRect();
+    const mx = box.left + box.width / 2 - board.left;
+    const my = box.top + box.height / 2 - board.top;
+    const vertical = placement === 'top' || placement === 'bottom';
+    const endX = vertical ? mx : (mx < cx ? box.right : box.left) - board.left;
+    const endY = vertical ? (my < cy ? box.bottom : box.top) - board.top : my;
+    const middle = vertical ? (cy + endY) / 2 : (cx + endX) / 2;
+    const control = vertical ? `${cx} ${middle}, ${endX} ${middle}` : `${middle} ${cy}, ${middle} ${endY}`;
+    const path = `M ${cx} ${cy} C ${control}, ${endX} ${endY}`;
+    return `<g role="button" tabindex="0" aria-label="Связь с веткой ${title}" data-map-branch="${id}" data-open="${branchLink(branch)}"><path class="wire" pathLength="1" d="${path}"/><path class="wire-signal" pathLength="1" d="${path}"/><circle class="wire-port" cx="${endX}" cy="${endY}" r="3.5"/><path class="wire-hit" d="${path}"/></g>`;
+  }).join('');
   paintRoute();
 }
 
@@ -848,7 +877,7 @@ function toggleRoute(button) {
   const route = $('#map-route');
   route.hidden = !route.hidden;
   button.setAttribute('aria-expanded', String(!route.hidden));
-  button.textContent = route.hidden ? 'Проследить связь' : 'Свернуть маршрут';
+  button.textContent = route.hidden ? 'Показать связи' : 'Свернуть маршрут';
   clearInterval(routeTimer);
   if (route.hidden) {
     routeStep = -1;
@@ -871,10 +900,30 @@ function renderSearch() {
   const matches = Object.values(nodes).filter((item) =>
     `${item.title} ${item.type} ${item.aliases ?? ''}`.toLowerCase().replaceAll('ё', 'е').includes(search));
   results.innerHTML = matches.length
-    ? `<p>Найдено объектов <strong>${matches.length}</strong></p><div class="grid three">${tiles(matches.map((item) => item.id))}</div>`
+    ? `<p>Найдено: ${matches.length}</p><div class="grid three">${tiles(matches.map((item) => item.id))}</div>`
     : '<p>Объекты не найдены.</p><button class="text-btn" data-action="reset">Сбросить поиск и фильтры</button>';
 }
 renderBoard();
+const mapBoard = $('#map-board');
+new ResizeObserver(scheduleLines).observe(mapBoard);
+mapBoard.addEventListener('toggle', scheduleLines, true);
+
+function highlightBranch(branch) {
+  for (const element of mapBoard.querySelectorAll('[data-map-branch]')) {
+    element.classList.toggle('is-linked', element.dataset.mapBranch === branch);
+  }
+}
+
+for (const event of ['pointerover', 'focusin']) {
+  mapBoard.addEventListener(event, (action) =>
+    highlightBranch(action.target.closest('[data-map-branch]')?.dataset.mapBranch));
+}
+for (const event of ['pointerout', 'focusout']) {
+  mapBoard.addEventListener(event, (action) => {
+    if (!mapBoard.contains(action.relatedTarget)) highlightBranch(undefined);
+  });
+}
+
 function renderCalendar() {
   return `<ol class="project-calendar">${projectCalendar.map(([month, title, description]) =>
     `<li><span>${escape(month)}</span><strong>${escape(title)}</strong><p>${escape(description)}</p></li>`).join('')}</ol>`;
@@ -958,24 +1007,6 @@ function relatedMarkup(related) {
   </section>`;
 }
 
-function perimeterMarkup() {
-  const branchRows = (items) => items.map(([id, description]) => ['branch-' + id, description]);
-  return `${detailHero('', 'Предложение по проекту', nodes.perimeter.title, nodes.perimeter.body)}
-    <div class="detail-content-body perimeter-detail">
-      <section><h3>Что согласуем на старте</h3>
-        ${detailRows(boundaryItems.map((id, index) => [id, boundaryDescriptions[index]]))}
-      </section>
-      <section><h3>Что обследуем</h3>
-        <p>Начнём с процессов компании и проследим их зависимости до оборудования и каналов связи.</p>
-        ${detailRows(branchRows(architecture))}
-      </section>
-      <details class="method detail-extra"><summary>Связи и сопровождение</summary>
-        ${detailRows([...branchRows(sharedLayers), ['audit-inputs', 'Перечни систем, схемы, регламенты и показатели работы'], ['assistant-model', 'Поиск по карточкам систем и документам']])}
-      </details>
-      <button class="primary" type="button" data-action="show-map">Открыть карту объектов</button>
-    </div>`;
-}
-
 function licenseChart() {
   return `<section class="license-chart"><div class="license-head"><h3>Использование лицензий</h3><span class="tag">Демонстрационные данные</span></div>
     ${licenseUsage.map(({ label, value, total, unit }, index) => `<div class="license-metric">
@@ -1005,8 +1036,6 @@ function renderDetail(id) {
   crumbs.innerHTML = `<button type="button" class="text-btn" data-action="close">Вернуться к разделу</button>${branch ? nodeButton('branch-' + branch, nodes['branch-' + branch].title, 'text-btn') : ''}${backTo && backTo !== id ? nodeButton(backTo, backTo === 'assistant' ? 'К ответу помощника' : 'К предыдущей карточке', 'text-btn') : ''}`;
   if (id === 'assistant') {
     content.innerHTML = assistantMarkup();
-  } else if (id === 'perimeter') {
-    content.innerHTML = perimeterMarkup();
   } else {
     const related = [...new Set([...item.links, ...Object.values(nodes).filter((entry) => entry.links.includes(id) && !entry.id.startsWith('branch-')).map((entry) => entry.id)])];
     content.innerHTML = `${detailHero(item.type, marker(item), item.title, item.quote ? '' : item.body)}
@@ -1121,12 +1150,6 @@ document.addEventListener('click', (event) => {
   if (dataset.question !== undefined) ask(scenarios[Number(dataset.question)].question);
   switch (dataset.action) {
     case 'close': close(); break;
-    case 'show-map':
-      anchor = '#map';
-      close();
-      $('#map').scrollIntoView();
-      $('#map-board [data-open="perimeter"]').focus({ preventScroll: true });
-      break;
     case 'assistant': open('assistant'); break;
     case 'map-route': toggleRoute(target); break;
     case 'route-direction':
@@ -1211,12 +1234,13 @@ if ('IntersectionObserver' in window) {
           [{ opacity: .35, transform: 'translateY(17px)' }, { opacity: 1, transform: 'none' }],
           { duration: 540, easing: 'cubic-bezier(.2,.7,.2,1)' },
         );
+        if (target.id === 'map-board') target.classList.add('animate-links');
         if (target.classList.contains('audit-steps')) target.classList.add('animate-steps');
       }
       reveal.unobserve(target);
     }
   }, { threshold: .12 });
-  document.querySelectorAll('[data-reveal]').forEach((item) => reveal.observe(item));
+  document.querySelectorAll('[data-reveal], #map-board').forEach((item) => reveal.observe(item));
 }
 
 function startSphere() {
@@ -1445,18 +1469,28 @@ if (!CSS.supports('animation-timeline: scroll()')) {
     </section>
     <section class="section map-section" id="map">
       <div class="wrap">
-        <div class="section-head editorial-head" data-reveal><h2>Цифровой периметр</h2><p>Предлагаем собрать на одной карте процессы «Юнипро» и ИТ, от которых они зависят. По каждому объекту можно открыть карточку и посмотреть его связи.</p></div>
+        <div class="section-head editorial-head" data-reveal><h2>Цифровой периметр</h2><p>На карте свяжем процессы, системы, обмены данными, инфраструктуру и документы. Откройте ветку или связь, чтобы увидеть состав карты.</p></div>
         <div class="map-tools">
           <div class="tag">Демонстрационная модель</div>
           <label class="sr" for="map-search">Поиск по карте</label><input id="map-search" type="search" placeholder="Поиск по карте">
           <button class="outline" type="button" data-action="filters" aria-expanded="false" aria-controls="map-filters">Фильтры</button>
-          <button class="outline route-toggle" type="button" data-action="map-route" aria-expanded="false" aria-controls="map-route">Проследить связь</button>
+          <button class="outline route-toggle" type="button" data-action="map-route" aria-expanded="false" aria-controls="map-route">Показать связи</button>
           <button class="outline" type="button" data-action="assistant">Помощник по карте</button>
         </div>
         <div id="map-filters" hidden></div>
         <div id="map-results" aria-live="polite" hidden></div>
         <div id="map-route" hidden></div>
         <div class="map-board" id="map-board"></div>
+        <details class="method perimeter-boundary">
+          <summary>Три слоя карты</summary>
+          <div id="map-layers" class="grid three"></div>
+          <p class="method-intro">Интеграции связывают слои. Доступ, защита и сопровождение проверяются для объектов на каждом уровне.</p>
+          <div class="grid two" id="map-crosscutting"></div>
+        </details>
+        <details class="method perimeter-boundary">
+          <summary>Границы обследования</summary>
+          <div id="map-boundary" class="grid two"></div>
+        </details>
       </div>
     </section>
     <section class="section wrap" id="assessment">
