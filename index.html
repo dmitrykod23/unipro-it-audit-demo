@@ -5,18 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Интерактивная демонстрация цифрового аудита ИТ для компании «Юнипро».">
   <title>Цифровой аудит ИТ для «Юнипро» · 1С-КСУ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&amp;display=swap" rel="stylesheet">
   <style>
 :root {
   color-scheme: light;
-  font-family: "Segoe UI", "Arial", sans-serif;
+  font-family: "Manrope", "Segoe UI", Arial, sans-serif;
   color: #102943;
   background: #fff;
-  --navy: #071d36;
-  --blue: #0069b8;
-  --ink: #102943;
-  --muted: #4b6176;
-  --pale: #eff5fa;
-  --edge: #ceddea;
+  --navy: #071b31;
+  --blue: #0066ba;
+  --ink: #0a233d;
+  --muted: #4d6277;
+  --pale: #f0f5f9;
+  --edge: #d3e0eb;
   --white: #fff;
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -35,15 +38,15 @@ p { line-height: 1.6; }
 .sr, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip:focus { position: fixed; z-index: 20; left: 1rem; top: .5rem; padding: .5rem 1rem; background: white; }
 .wrap { width: min(100% - 72px, 1260px); margin-inline: auto; }
-.top { position: sticky; z-index: 5; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 11px max(24px, calc((100% - 1260px) / 2)); color: var(--ink); background: #fbfdfff5; border-bottom: 1px solid var(--edge); }
+.top { position: sticky; z-index: 5; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px max(24px, calc((100% - 1260px) / 2)); color: var(--ink); background: #fbfdfff5; border-bottom: 1px solid var(--edge); backdrop-filter: blur(14px); }
 .top nav { display: flex; gap: clamp(12px, 2.35vw, 36px); align-items: center; }
 .top nav a { text-decoration: none; font-size: .9rem; font-weight: 650; color: var(--muted); white-space: nowrap; }
 .top nav a:hover, .footer a:hover { color: var(--blue); }
-.brand { display: flex; align-items: center; gap: 10px; white-space: nowrap; text-decoration: none; font-weight: 750; line-height: 1.08; }
-.brand small { display: block; margin-top: 4px; font-size: .73rem; font-weight: 550; color: var(--muted); }
-.mark { background: var(--blue); color: white; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; }
+.brand { display: flex; align-items: center; flex-shrink: 0; gap: 15px; white-space: nowrap; text-decoration: none; font-weight: 750; line-height: 1.08; }
+.brand-logo { display: block; width: 61px; height: auto; }
+.brand-caption { border-left: 1px solid var(--edge); padding-left: 14px; color: var(--muted); font-size: .75rem; }
 .primary, .outline, .icon { display: inline-flex; align-items: center; justify-content: center; gap: .75ch; text-align: center; border: 1px solid transparent; border-radius: 10px; min-height: 43px; padding: .65rem 1rem; text-decoration: none; font-weight: 700; }
-.primary { color: white; background: #0066af; }
+.primary { color: white; background: #0066ba; }
 .primary:hover { background: #00518c; }
 .outline, .icon { color: inherit; background: transparent; border-color: var(--edge); }
 .outline:hover, .icon:hover { background: #1274b912; }
@@ -51,44 +54,45 @@ p { line-height: 1.6; }
 .text-btn { border: 0; padding: .15rem 0; background: transparent; color: var(--blue); text-align: left; font-weight: 700; }
 .text-btn:hover { text-decoration: underline; }
 .hero, .map-section { color: white; background: var(--navy); }
-.hero { background: radial-gradient(ellipse at 85% 50%, #124b7a 0%, #0a2848 38%, #071d36 75%); overflow: hidden; }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1.46fr) 1fr; align-items: center; gap: 24px; min-height: min(70vh, 690px); padding-block: 74px 82px; }
+.hero { position: relative; isolation: isolate; background: radial-gradient(ellipse at 81% 49%, #135487 0%, #0a2b4d 39%, #071b31 75%); overflow: hidden; }
+.hero::before { content: ""; position: absolute; z-index: -1; inset: 0; background-image: linear-gradient(#aedaf714 1px, transparent 1px), linear-gradient(90deg, #aedaf714 1px, transparent 1px); background-size: 32px 32px; mask-image: radial-gradient(ellipse at 77% 52%, #000 4%, transparent 68%); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.18fr) 1fr; align-items: center; gap: 30px; min-height: min(72vh, 660px); padding-block: 62px 70px; }
 .eyebrow { color: #075787; font-size: .76rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
-.hero .eyebrow, .map-section .eyebrow { color: #99d5ff; }
-.eyebrow > span, .dot { display: inline-block; width: .56rem; height: .56rem; background: #61c6ff; border-radius: 50%; margin-right: .4rem; }
-h1 { margin-top: 16px; max-width: 13ch; font-size: clamp(2.9rem, 6vw, 6.15rem); line-height: .96; }
-h1 em { display: block; margin-top: 16px; max-width: 22ch; font-size: .48em; line-height: 1.07; color: #b6dcf8; font-style: normal; letter-spacing: -.035em; }
-.lead { color: #d3e6f4; font-size: clamp(1.05rem, 1.75vw, 1.3rem); max-width: 43ch; margin-top: 25px; }
+.hero h1 { font-size: clamp(3rem, 7.6vw, 7.2rem); line-height: .98; font-weight: 800; letter-spacing: -.07em; }
+.hero h1 > span { display: block; }
+.hero h1 em { color: #86d1ff; font-style: normal; }
+.lead { color: #d3e6f4; font-size: clamp(1.02rem, 1.65vw, 1.24rem); max-width: 44ch; margin-top: 25px; }
 .actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 26px; }
 .hero .outline, .map-section .outline { border-color: #80a5c4; }
 .hero-graphic { position: relative; display: grid; place-items: center; min-width: 0; aspect-ratio: 1; background: linear-gradient(90deg, transparent calc(50% - .5px), #9fd9ff38 50%, transparent calc(50% + .5px)), linear-gradient(0deg, transparent calc(50% - .5px), #9fd9ff38 50%, transparent calc(50% + .5px)); }
 .orbit { position: absolute; border: 1px solid #91d4ff58; border-radius: 50%; width: 89%; height: 89%; pointer-events: none; }
 .o2 { width: 66%; height: 66%; border-style: dashed; }
 .o3 { width: 43%; height: 43%; border-color: #bde8ffbc; }
-.graphic-core, .core-icon { position: relative; display: grid; place-items: center; width: 36%; height: 36%; border-radius: 50%; background: #1366a288; box-shadow: inset 0 0 30px #77cdff38, 0 0 65px #68ccff42; }
+.graphic-core, .core-icon { position: relative; display: grid; place-items: center; width: 36%; height: 36%; border-radius: 50%; border: 1px solid #addcff8e; background: radial-gradient(circle at 30% 20%, #359bdd90, #0b315bd6); box-shadow: inset 0 0 30px #77cdff38, 0 0 65px #68ccff42; }
+.graphic-core:hover { background-color: #428ec7; }
 .graphic-core i, .core-icon i { position: absolute; width: 43%; height: 23%; border: 1px solid #d5f1ff; transform: rotate(-29deg) skewX(30deg); border-radius: 4px; background: #57b2f338; }
 .graphic-core i:nth-child(1), .core-icon i:nth-child(1) { margin-top: -22%; }
 .graphic-core i:nth-child(3), .core-icon i:nth-child(3) { margin-top: 22%; }
-.signal { position: absolute; padding: .4rem .65rem; border: 1px solid #baebff77; border-radius: 30px; background: #0e3456; color: #e4f3fc; font-size: .8rem; font-weight: 650; }
+.signal { position: absolute; min-height: 38px; padding: .45rem .8rem; border: 1px solid #baebff77; border-radius: 30px; background: #0e3456; color: #e4f3fc; font-size: .84rem; font-weight: 750; }
+.signal:hover { background: #1d5683; border-color: #c6ecff; }
 .s1 { top: 9%; right: 20%; }.s2 { top: 30%; left: 4%; }.s3 { right: 0; bottom: 25%; }.s4 { bottom: 9%; left: 23%; }
 .section { padding-block: clamp(52px, 7vw, 105px); }
 .pale { background: var(--pale); }
-.section-head { display: grid; grid-template-columns: 1.15fr .85fr; align-items: end; gap: 20px 46px; margin-bottom: 28px; }
-h2 { font-size: clamp(2.35rem, 4.65vw, 4.75rem); line-height: 1; margin-top: 10px; }
+.section-head { display: grid; grid-template-columns: 1.28fr .72fr; align-items: end; gap: 16px 38px; margin-bottom: 27px; }
+h2 { font-size: clamp(2.05rem, 4.25vw, 4.2rem); line-height: 1.02; font-weight: 800; }
 .section-head > p, .panel p { color: var(--muted); }
 .map-section .section-head > p { color: #c9e0f1; }
 .business-grid { display: grid; grid-template-columns: 1.18fr 1fr 1fr; gap: 13px; }
 .feature, .panel, .layer, .maturity-card { padding: clamp(15px, 2.3vw, 27px); border: 1px solid var(--edge); border-radius: 16px; background: white; }
 .feature { background: #e4f1fb; }
-.feature h3 { margin-top: 8px; font-size: 1.65rem; }
-.feature p + .tag { margin: 12px 0; }
+.feature h3 { font-size: 1.65rem; }
+.feature .stack { margin-top: 14px; }
 .feature p, .panel p { margin-top: 9px; }
 .stack { display: grid; gap: 7px; }
 .panel .stack { margin-top: 12px; }
 .tile, .source { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 10px; min-height: 42px; border: 1px solid var(--edge); border-radius: 9px; background: #fff; padding: .57rem .7rem; color: var(--ink); font-size: .91rem; font-weight: 650; text-align: left; text-decoration: none; line-height: 1.28; }
 .tile:hover, .source:hover { background: #eef7ff; border-color: #83b3d8; }
-.tile > span:last-child, .source > span:last-child { color: var(--blue); }
-.feature .tile + .tile { margin-top: 6px; }
+.source { display: block; }
 .subhead { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-block: 30px 12px; }
 .grid { display: grid; gap: 9px; }
 .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -103,7 +107,7 @@ h2 { font-size: clamp(2.35rem, 4.65vw, 4.75rem); line-height: 1; margin-top: 10p
 .layer-content { padding: 0 18px 15px; }
 .layer-content p { margin-bottom: 8px; color: var(--muted); }
 .ribbon { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
-.map-section { background: radial-gradient(ellipse at center, #103d65 0%, #071d36 70%); }
+.map-section { background: radial-gradient(ellipse at 46% 52%, #113e69 0%, #071b31 75%); }
 .map-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
 .map-tools .tag { margin-right: auto; }
 input[type="search"], input[type="text"] { border: 1px solid #8da7bd; color: var(--ink); background: white; border-radius: 9px; min-height: 43px; padding: .5rem .75rem; min-width: 0; }
@@ -111,33 +115,32 @@ input[type="search"], input[type="text"] { border: 1px solid #8da7bd; color: var
 .filter-options .text-btn, .map-section .text-btn { color: #ade1ff; }
 #map-results, #map-path { padding: 15px; margin-top: 12px; background: #173d61; border: 1px solid #6c94b8; border-radius: 12px; }
 #map-results p, #map-path h3 { margin-bottom: 9px; }
-.map-board { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr) minmax(0, 1fr); grid-template-areas: "lt t rt" "lm c rm" "lb b rb"; align-items: center; gap: 13px 35px; margin-top: 18px; padding: 14px; border: 1px solid #557c9c; border-radius: 21px; background: radial-gradient(ellipse at center, #15568477, #0d284673 72%); }
+.map-board { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .74fr) minmax(0, 1fr); grid-template-areas: "lt t rt" "lm c rm" "lb b rb"; align-items: center; gap: 12px 38px; margin-top: 18px; padding: 17px; border: 1px solid #557c9c; border-radius: 18px; background: radial-gradient(ellipse at center, #15568477, #0d284673 72%), radial-gradient(circle, #9ec9ea55 1px, transparent 1.4px) 0 0 / 19px 19px; }
 .map-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .wire { fill: none; stroke: #9ed7fb; stroke-width: 1.5; pointer-events: none; }
 .wire-hit { fill: none; stroke: transparent; stroke-width: 18; pointer-events: stroke; cursor: pointer; }
 .map-lines g:hover .wire, .map-lines g:focus-visible .wire { stroke: #ffd476; stroke-width: 4; }
 .branch, .map-core { position: relative; z-index: 1; }
-.branch { min-width: 0; padding: 13px 15px; background: linear-gradient(150deg, #fff, #dcecf8); color: var(--ink); border: 1px solid #c2dbef; border-radius: 15px; box-shadow: 0 8px 18px #04182b45; }
-.branch-highlight { border: 3px solid #59caff; padding: 11px 13px; }
+.branch { min-width: 0; padding: 13px 15px 10px; background: #f7fbff; color: var(--ink); border: 1px solid #aac9e0; border-top: 3px solid #70b7e9; border-radius: 12px; box-shadow: 0 8px 20px #04182b48; }
+.branch-highlight { border-color: #50c0fc; box-shadow: 0 0 0 2px #50c0fc80, 0 8px 20px #04182b48; }
 .branch[data-position="left-top"] { grid-area: lt; }.branch[data-position="left-mid"] { grid-area: lm; }.branch[data-position="left-bottom"] { grid-area: lb; }.branch[data-position="top"] { grid-area: t; }.branch[data-position="right-top"] { grid-area: rt; }.branch[data-position="right-mid"] { grid-area: rm; }.branch[data-position="right-bottom"] { grid-area: rb; }.branch[data-position="bottom"] { grid-area: b; }
-.branch-title, .branch-item, .branch-link { display: flex; justify-content: space-between; gap: 6px; border: 0; padding: 0; background: transparent; color: var(--ink); width: 100%; text-align: left; }
+.branch-title, .branch-item, .branch-link { display: block; border: 0; padding: 0; background: transparent; color: var(--ink); width: 100%; text-align: left; }
 .branch-title { font-weight: 800; font-size: clamp(.95rem, 1.4vw, 1.2rem); }
-.branch-title:hover, .branch-item:hover, .branch-link:hover { text-decoration: underline; }
-.branch-title span:last-child, .branch-item span:last-child, .branch-link span:last-child { color: #0062a6; }
-.branch p { margin-block: 2px 6px; font-size: .79rem; color: var(--muted); line-height: 1.3; }
-.branch-items { display: grid; gap: 4px; }
-.branch-item, .branch-link { font-size: .85rem; font-weight: 650; min-height: 23px; align-items: center; }
-.branch-link { font-size: .74rem; margin-top: 6px; color: #174e76; border-top: 1px solid #a9bed1; padding-top: 5px; }
+.branch-title:hover, .branch-link:hover { color: var(--blue); text-decoration: underline; }
+.branch-items { display: grid; gap: 2px; margin-top: 7px; }
+.branch-item, .branch-link { font-size: .82rem; font-weight: 650; min-height: 25px; }
+.branch-item { color: #2a4964; padding: 3px 6px; margin-inline: -6px; width: calc(100% + 12px); border-radius: 5px; }
+.branch-item:hover { color: #005296; background: #e6f2fc; }
+.branch-link { font-size: .72rem; margin-top: 5px; color: #3a5e79; border-top: 1px solid #c5d8e8; padding-top: 5px; }
 .map-core { grid-area: c; justify-self: center; width: min(100%, 172px); aspect-ratio: 1; border-radius: 50%; border: 1px solid #9edcff; color: white; background: radial-gradient(circle at 35% 20%, #147dbf, #0d3a68 70%); box-shadow: 0 0 35px #6ac8ff66; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 7px; text-align: center; }
 .map-core:hover { box-shadow: 0 0 36px #85d9ffbc; }
 .map-core strong { line-height: 1.05; font-size: clamp(1rem, 1.75vw, 1.6rem); }
 .map-core small { font-size: .65rem; letter-spacing: .17em; }
 .core-icon { width: 39px; height: 35px; }
-.map-caption { display: flex; justify-content: space-between; align-items: center; gap: 9px; margin-top: 12px; font-size: .88rem; color: #d0e5f5; }
+.map-caption { display: flex; justify-content: flex-end; align-items: center; margin-top: 12px; font-size: .88rem; color: #e4f3ff; }
 .path { display: flex; flex-wrap: wrap; gap: 7px; }
 .path-node { border: 1px solid #80a9ca; color: #0b3156; background: #e9f4fd; padding: .55rem .7rem; border-radius: 8px; font-weight: 650; text-align: left; }
 .path-node:hover { background: #c6e7ff; }
-.path-node span + span { margin-left: .5em; color: #0069a6; }
 #map-path .text-btn { margin-top: 12px; }
 .assessment-grid, .results-grid { margin-top: 13px; }
 .pills { display: flex; flex-wrap: wrap; gap: 5px; margin-block: 13px; }
@@ -160,7 +163,7 @@ input[type="search"], input[type="text"] { border: 1px solid #8da7bd; color: var
 .detail-top nav { color: var(--blue); font-size: .85rem; line-height: 1.45; }
 .detail-top nav button { font-size: inherit; }
 .detail-top .icon { flex: 0 0 43px; }
-.detail h2 { font-size: clamp(1.8rem, 4vw, 2.85rem); line-height: 1.06; }
+.detail h2 { margin-top: 10px; font-size: clamp(1.8rem, 4vw, 2.85rem); line-height: 1.06; }
 .detail h3 { margin-block: 17px 8px; }
 .detail p { margin-top: 10px; }
 .detail .detail-type { margin-top: 14px; }
@@ -178,6 +181,8 @@ input[type="search"], input[type="text"] { border: 1px solid #8da7bd; color: var
   .wrap { width: calc(100% - 42px); }
   .top { gap: 10px; padding-inline: 16px; }
   .top nav { gap: 10px; }
+  .brand { gap: 9px; }
+  .brand-caption { padding-left: 9px; }
   .map-board { gap: 9px 23px; }
 }
 @media (max-width: 740px) {
@@ -203,6 +208,8 @@ input[type="search"], input[type="text"] { border: 1px solid #8da7bd; color: var
   .grid.three, .grid.two, .ribbon { grid-template-columns: 1fr; }
   .map-tools input { flex: 1 1 100%; }
   .map-caption { align-items: flex-start; flex-direction: column; }
+  .brand-logo { width: 50px; }
+  .brand-caption { font-size: .66rem; }
   .presenter { gap: 3px; }
   .presenter .primary, .presenter .outline, .presenter .icon { padding: .4rem; width: auto; font-size: .76rem; }
 }
@@ -387,24 +394,24 @@ const escape = (value) => String(value).replace(/[&<>"']/g, (char) => ({
 const branchOf = (id) => branches.find((branch) => branch[4].includes(id))?.[0];
 const branchLink = (branch) => 'link-' + branch[0];
 const nodeButton = (id, label = nodes[id]?.title, variant = 'tile') =>
-  `<button class="${variant}" type="button" data-open="${id}"><span>${escape(label)}</span><span aria-hidden="true">↗</span></button>`;
+  `<button class="${variant}" type="button" data-open="${id}">${escape(label)}</button>`;
 const tiles = (ids, variant) => ids.map((id) => nodeButton(id, undefined, variant)).join('');
 const marker = (item) => item.refs ? 'Открытые сведения' : 'Демонстрационная модель';
 const refs = (keys) => keys.map((id) => {
   const [title, url, date] = sources[id];
-  return `<a class="source" href="${escape(url)}" target="_blank" rel="noopener"><span>${escape(title)} <small>${escape(date)}</small></span><span aria-hidden="true">↗</span></a>`;
+  return `<a class="source" href="${escape(url)}" target="_blank" rel="noopener">${escape(title)}<small>${escape(date)}</small></a>`;
 }).join('');
 
 $('#nav').innerHTML = sections.map(([id, title]) => `<a href="#${id}">${title}</a>`).join('');
 $('#business-content').innerHTML = `
   <div class="business-grid">
-    <article class="feature"><p class="eyebrow">ПАО «Юнипро»</p><h3>Тепловая генерация</h3><p>Пять тепловых электростанций. Надёжность работы, безопасность, экология и операционная эффективность влияют на требования к ИТ.</p><div class="tag">Открытые сведения</div>${nodeButton('company')}${nodeButton('esg')}</article>
+    <article class="feature"><h3>Тепловая генерация</h3><p>Пять электростанций. Надёжность, безопасность и эффективность определяют требования к ИТ.</p><div class="stack">${nodeButton('company', 'О компании')}${nodeButton('esg')}</div></article>
     <article class="panel"><h3>Площадки</h3><div class="stack">${tiles(plants.map(([id]) => id))}</div></article>
-    <article class="panel"><h3>Публичный ИТ-контекст</h3><p>Исторический пример и планы из открытых источников.</p><div class="stack">${tiles(['journal', 'procurement-it'])}</div></article>
+    <article class="panel"><h3>ИТ-инициативы</h3><div class="stack">${tiles(['journal', 'procurement-it'])}</div></article>
   </div>
-  <div class="subhead"><h3>Какие процессы обеспечивают ИТ</h3><span class="tag">Демонстрационная модель</span></div>
+  <div class="subhead"><h3>Бизнес-процессы</h3><span class="tag">Демонстрационная модель</span></div>
   <div class="grid three">${tiles(processes)}</div>
-  <button class="primary spaced" type="button" data-open="contract">Показать на примере договора →</button>`;
+  <button class="primary spaced" type="button" data-open="contract">Пример договора</button>`;
 
 function renderLayers() {
   $('#layers').innerHTML = layerGroups.map(([title, description, ...ids], index) => {
@@ -424,8 +431,8 @@ function renderBoard() {
     <svg id="map-lines" class="map-lines" role="group" aria-label="Связи веток"></svg>
     <button class="map-core" type="button" data-open="perimeter"><span class="core-icon" aria-hidden="true"><i></i><i></i><i></i></span><strong>Цифровой<br>периметр</strong><small>ЮНИПРО</small></button>
     ${branches.filter(([id]) => !hiddenBranches.has(id)).map((branch) => {
-      const [id, title, description, placement, ids] = branch;
-      return `<article class="branch ${routeBranches.has(id) ? 'branch-highlight' : ''}" data-position="${placement}" id="branch-card-${id}">${nodeButton('branch-' + id, title, 'branch-title')}<p>${description}</p><div class="branch-items">${tiles(ids, 'branch-item')}</div>${linksVisible ? nodeButton(branchLink(branch), 'Связь с периметром', 'branch-link') : ''}</article>`;
+      const [id, title, , placement, ids] = branch;
+      return `<article class="branch ${routeBranches.has(id) ? 'branch-highlight' : ''}" data-position="${placement}" id="branch-card-${id}">${nodeButton('branch-' + id, title, 'branch-title')}<div class="branch-items">${tiles(ids, 'branch-item')}</div>${linksVisible ? nodeButton(branchLink(branch), 'Связь с периметром', 'branch-link') : ''}</article>`;
     }).join('')}`;
   renderPath();
   renderSearch();
@@ -482,7 +489,7 @@ new ResizeObserver(scheduleLines).observe($('#map-board'));
 
 function renderAssessment() {
   $('#assessment-content').innerHTML = `
-    <div class="subhead"><h3>От требования до мероприятия</h3></div>
+    <div class="subhead"><h3>От требования до плана работ</h3></div>
     <div class="path light-path">${assessmentPath.map((id) => nodeButton(id, nodes[id].type, 'path-node')).join('')}</div>
     <div class="grid two assessment-grid">
       <article class="panel"><h3>Какие требования проверим</h3><div class="pills" aria-label="Группа требований">${requirementGroups.map(([name], index) => `<button type="button" data-requirement="${index}" aria-pressed="${index === requirement}">${name}</button>`).join('')}</div>${nodeButton(requirementGroups[requirement][1])}</article>
@@ -493,10 +500,10 @@ function renderAssessment() {
     <div class="subhead"><h3>Как оцениваем зрелость</h3></div>
     <ol class="maturity"><li>Не формализовано</li><li>Применяется частично</li><li>Регламентировано</li><li>Измеряется и контролируется</li></ol>
     <div class="grid two">${auditAreas.map((id) => `<div class="maturity-card">${nodeButton(id)}<small>${nodes[id].fields['Демо-оценка зрелости']}</small></div>`).join('')}</div>
-    <div class="subhead"><h3>Что можно рекомендовать</h3></div><div class="grid three">${tiles(recommendations)}</div>`;
+    <div class="subhead"><h3>Что нужно менять</h3></div><div class="grid three">${tiles(recommendations)}</div>`;
 }
 renderAssessment();
-$('#results-content').innerHTML = `<div class="tag">Примеры результатов · демонстрационная модель</div><div class="grid three results-grid">${tiles(deliverables)}</div><div class="assistant-callout"><div><h3>Спросите карту</h3><p>Где назначаются роли? Какие системы участвуют в согласовании договора?</p></div><button class="primary" data-action="assistant">Открыть ИИ-помощника →</button></div>`;
+$('#results-content').innerHTML = `<div class="tag">Демонстрационная модель</div><div class="grid three results-grid">${tiles(deliverables)}</div><div class="assistant-callout"><h3>Спросите карту</h3><button class="primary" data-action="assistant">Открыть ИИ-помощника</button></div>`;
 
 function relation(id) {
   if (!id.startsWith('link-')) return null;
@@ -515,10 +522,10 @@ function assistantMarkup() {
   const { question, answer, hasAnswer } = assistantState;
   return `<span class="tag">Демо-режим · ответы по данным примера</span>
     <h2 id="detail-title">ИИ-помощник по карте</h2>
-    <p>Задайте вопрос о договоре или доступе. Ответ содержит ссылки на объекты и документы карты.</p>
+    <p>Задайте вопрос о договорах или доступе.</p>
     <div class="stack prompts">${scenarios.map((scenario, index) => `<button class="tile" data-question="${index}">${escape(scenario.question)}</button>`).join('')}</div>
     <form id="assistant-form"><label for="assistant-input">Ваш вопрос</label><div class="ask"><input id="assistant-input" name="question" type="text" required maxlength="300" value="${escape(question)}"><button class="primary" type="submit">Спросить</button></div></form>
-    <div aria-live="polite">${hasAnswer ? `<article class="answer"><h3>Ответ по карте</h3><p>${answer ? escape(answer.text) : 'В демонстрационной карте нет данных для ответа. Выберите один из вопросов выше.'}</p>${answer ? `<div class="stack">${tiles(answer.links)}</div>${answer === scenarios[0] ? '<button class="text-btn spaced" data-action="role-map">Показать точки на карте →</button>' : ''}` : ''}</article>` : ''}</div>`;
+    <div aria-live="polite">${hasAnswer ? `<article class="answer"><h3>Ответ по карте</h3><p>${answer ? escape(answer.text) : 'В демонстрационной карте нет данных для ответа. Выберите один из вопросов выше.'}</p>${answer ? `<div class="stack">${tiles(answer.links)}</div>${answer === scenarios[0] ? '<button class="text-btn spaced" data-action="role-map">Показать точки на карте</button>' : ''}` : ''}</article>` : ''}</div>`;
 }
 
 function renderDetail(id) {
@@ -537,7 +544,7 @@ function renderDetail(id) {
       <h2 id="detail-title">${escape(item.title)}</h2>
       ${item.quote ? `<blockquote>${escape(item.body)}</blockquote>` : `<p class="detail-body">${escape(item.body)}</p>`}
       ${item.fields ? `<dl>${Object.entries(item.fields).map(([label, text]) => `<div><dt>${escape(label)}</dt><dd>${escape(text)}</dd></div>`).join('')}</dl>` : ''}
-      ${item.assistant ? '<button class="primary" data-action="assistant">Задать вопрос →</button>' : ''}
+      ${item.assistant ? '<button class="primary" data-action="assistant">Задать вопрос</button>' : ''}
       ${related.length ? `<h3>Связанные объекты</h3><div class="stack">${tiles(related)}</div>` : ''}
       ${item.refs ? `<h3>Источники</h3><div class="stack">${refs(item.refs)}</div>` : ''}`;
   }
@@ -589,7 +596,7 @@ function updatePresenter() {
   bar.hidden = !presenter;
   if (!presenter) return;
   const [id, title] = sections[presenterStep];
-  bar.innerHTML = `<button class="outline" type="button" data-action="prev" ${presenterStep === 0 ? 'disabled' : ''}>← Назад</button><span><strong>${title}</strong> · ${presenterStep + 1}/${sections.length}</span><button class="primary" type="button" data-action="${presenterStep === sections.length - 1 ? 'end' : 'next'}">${presenterStep === sections.length - 1 ? 'Завершить' : 'Дальше →'}</button><button class="icon" type="button" data-action="fullscreen" aria-label="Полноэкранный режим">⛶</button><button class="icon" type="button" data-action="end" aria-label="Выйти из показа">×</button>`;
+  bar.innerHTML = `<button class="outline" type="button" data-action="prev" ${presenterStep === 0 ? 'disabled' : ''}>Назад</button><span><strong>${title}</strong> · ${presenterStep + 1}/${sections.length}</span><button class="primary" type="button" data-action="${presenterStep === sections.length - 1 ? 'end' : 'next'}">${presenterStep === sections.length - 1 ? 'Завершить' : 'Дальше'}</button><button class="icon" type="button" data-action="fullscreen" aria-label="Полноэкранный режим">⛶</button><button class="icon" type="button" data-action="end" aria-label="Выйти из показа">×</button>`;
   location.hash = '#' + id;
   document.getElementById(id).scrollIntoView();
 }
@@ -719,33 +726,45 @@ syncLocation();
 <body>
   <a class="skip" href="#business">К содержанию</a>
   <header class="top">
-    <a class="brand" href="#home"><span class="mark">ИТ</span><span>Цифровой периметр <small>Предложение 1С-КСУ</small></span></a>
+    <a class="brand" href="#home" aria-label="Юнипро — к началу">
+      <svg class="brand-logo" viewBox="0 0 55 33" fill="#0078dc" aria-hidden="true">
+        <path d="M37.7,8V0.3h-4.1V8c0,3.9,1.9,5.7,5.8,5.7h6.2V0.3h-4.1v9.8h-1.8C38.4,10.1,37.7,9.7,37.7,8z"/>
+        <path d="M22.5,20.7v7.7h4.1v-7.7c0-3.9-1.9-5.7-5.8-5.7h-6.2v13.4h4.1v-9.8h1.8C21.8,18.6,22.5,19.1,22.5,20.7z"/>
+        <path d="M28,5.1h-3.9V0.3H20v13.4h4.2V8.6H28v5.1h4.2V0.3H28V5.1z"/>
+        <path d="M48.3,14.7c-4.6,0-6.7,3-6.7,7c0,4.1,2.1,7,6.7,7c4.6,0,6.7-3,6.7-7C55,17.7,52.9,14.7,48.3,14.7z M48.3,25.4c-1.9,0-2.5-1.5-2.5-3.6c0-2.1,0.7-3.6,2.5-3.6c1.9,0,2.5,1.5,2.5,3.6C50.8,23.8,50.2,25.4,48.3,25.4z"/>
+        <path d="M12.2,0C8.4,0,6.4,2.1,5.9,5.1H4.2V0.3L0,0.3v13.5h4.2V8.6h1.7c0.5,3.2,2.5,5.4,6.4,5.4c4.6,0,6.7-3,6.7-7C18.9,3,16.8,0,12.2,0z M12.2,10.7c-1.9,0-2.5-1.5-2.5-3.6c0-2.1,0.6-3.6,2.5-3.6c1.9,0,2.5,1.5,2.5,3.6C14.7,9.1,14.1,10.6,12.2,10.7z"/>
+        <path d="M32.2,28.5h1.6c4.5,0,7-2.2,7-6.7c0-4.5-2.5-6.7-7-6.7H28v18h4.1V28.5z M32.2,24.8v-6.2h1.4c1.9,0,3,0.7,3,3.1c0,2.3-1.1,3.1-3,3.1H32.2z"/>
+      </svg>
+      <span class="brand-caption">Предложение 1С-КСУ</span>
+    </a>
     <nav id="nav" aria-label="Разделы"></nav>
-    <button class="outline" type="button" data-action="start">Режим показа <span aria-hidden="true">↗</span></button>
+    <button class="outline" type="button" data-action="start">Режим показа</button>
   </header>
   <main>
     <section class="hero" id="home">
       <div class="wrap hero-grid">
         <div>
-          <p class="eyebrow"><span></span> Предложение для компании «Юнипро»</p>
-          <h1>Цифровой аудит ИТ <em>и создание интерактивной карты ИТ-ландшафта</em></h1>
-          <p class="lead">Какие задачи бизнеса обеспечивают ИТ, во что обходится их поддержка и что имеет смысл изменить?</p>
-          <div class="actions"><button class="primary" data-action="start">Начать показ <span aria-hidden="true">→</span></button><a class="outline" href="#map">Открыть карту периметра</a></div>
+          <h1>Цифровой <span>аудит <em>ИТ</em></span></h1>
+          <p class="lead">Сразу очертим периметр. Покажем, какие системы нужны бизнесу, во что обходится их поддержка и что имеет смысл изменить.</p>
+          <div class="actions"><button class="primary" data-action="start">Начать показ</button><a class="outline" href="#map">Открыть карту периметра</a></div>
         </div>
-        <div class="hero-graphic" aria-hidden="true">
+        <div class="hero-graphic" role="group" aria-label="Пример цифрового периметра">
           <div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div>
-          <div class="graphic-core"><i></i><i></i><i></i></div>
-          <span class="signal s1">Бизнес</span><span class="signal s2">Системы</span><span class="signal s3">Инфраструктура</span><span class="signal s4">Данные</span>
+          <button class="graphic-core" type="button" data-open="perimeter" aria-label="Открыть цифровой периметр"><i></i><i></i><i></i></button>
+          <button class="signal s1" type="button" data-open="contract">Бизнес</button>
+          <button class="signal s2" type="button" data-open="edms">Системы</button>
+          <button class="signal s3" type="button" data-open="server">Инфраструктура</button>
+          <button class="signal s4" type="button" data-open="database">Данные</button>
         </div>
       </div>
     </section>
     <section class="section wrap" id="business">
-      <div class="section-head"><div><p class="eyebrow">Бизнес</p><h2>С чего начинается аудит</h2></div><p>Стратегия, люди, управление и процессы задают границы обследования. ИТ рассматриваем через задачи, которые они помогают выполнять.</p></div>
+      <div class="section-head"><h2>Бизнес «Юнипро»</h2></div>
       <div id="business-content"></div>
     </section>
     <section class="section pale" id="landscape">
       <div class="wrap">
-        <div class="section-head"><div><p class="eyebrow">ИТ-ландшафт</p><h2>От задачи к инфраструктуре</h2></div><p>Откройте каждый слой, чтобы увидеть его роль в согласовании договора.</p></div>
+        <div class="section-head"><h2>ИТ-ландшафт</h2><p>На примере договора покажем, какие системы решают задачи бизнеса и на чём эти системы работают.</p></div>
         <div class="tag">Демонстрационная модель</div>
         <div class="layers" id="layers"></div>
         <div class="ribbon" id="cross-layers"></div>
@@ -753,7 +772,7 @@ syncLocation();
     </section>
     <section class="section map-section" id="map">
       <div class="wrap">
-        <div class="section-head"><div><p class="eyebrow">Карта периметра</p><h2>Что будет обследовано</h2></div><p>Откройте ветку, строку карточки или линию связи. Продолжайте до объекта, требования или документа.</p></div>
+        <div class="section-head"><h2>Карта периметра</h2><p>От автоматизированных и ручных операций до конкретной системы, СУБД и документа.</p></div>
         <div class="map-tools">
           <div class="tag">Демонстрационная модель</div>
           <label class="sr" for="map-search">Поиск по карте</label><input id="map-search" type="search" placeholder="Поиск по карте">
@@ -764,23 +783,23 @@ syncLocation();
         <div id="map-results" aria-live="polite" hidden></div>
         <div class="map-board" id="map-board"></div>
         <div id="map-path" hidden></div>
-        <div class="map-caption"><span><span class="dot"></span> Связи на карте открываются по клику</span><button class="text-btn" type="button" data-action="route">Проследить путь договора →</button></div>
+        <div class="map-caption"><button class="outline" type="button" data-action="route">Проследить путь договора</button></div>
       </div>
     </section>
     <section class="section wrap" id="assessment">
-      <div class="section-head"><div><p class="eyebrow">Оценка</p><h2>Как появится рекомендация</h2></div><p>От применимого требования и фактов — к риску, изменению и проверяемому результату.</p></div>
+      <div class="section-head"><h2>Оценка и рекомендации</h2><p>Система упрощает процесс или усложняет работу? Проверим по требованиям и данным.</p></div>
       <div class="tag">Демонстрационная модель</div>
       <div id="assessment-content"></div>
     </section>
     <section class="section pale" id="results">
       <div class="wrap">
-        <div class="section-head"><div><p class="eyebrow">Результаты</p><h2>Что получит руководство</h2></div><p>Карта и документы помогут решить, какие системы сохранить и развить, где унифицировать процессы и что включить в план инвестиций.</p></div>
+        <div class="section-head"><h2>Результаты аудита</h2><p>Цифровая карта, реестр рисков и план мероприятий с бюджетными оценками.</p></div>
         <div id="results-content"></div>
-        <div class="closing"><div><h3>Согласовать периметр и исходные данные</h3><p>Начать с перечня площадок, процессов и владельцев, затем определить доступные документы и показатели.</p></div><button class="primary" data-open="project-plan">Открыть план обследования →</button></div>
+        <div class="closing"><h3>Согласовать периметр обследования</h3><button class="primary" data-open="project-plan">Открыть план</button></div>
       </div>
     </section>
   </main>
-  <footer class="wrap footer"><strong>1С-КСУ · Предложение для «Юнипро»</strong><button class="text-btn" data-open="sources">Источники</button><a href="#home">Наверх ↑</a></footer>
+  <footer class="wrap footer"><strong>1С-КСУ · Предложение для «Юнипро»</strong><button class="text-btn" data-open="sources">Источники</button><a href="#home">Наверх</a></footer>
   <aside class="presenter" id="presenter" aria-label="Управление показом" hidden></aside>
   <dialog id="detail" class="detail" aria-labelledby="detail-title">
     <div class="detail-inner"><div class="detail-top"><nav id="crumbs" aria-label="Путь к объекту"></nav><button class="icon" data-action="close" aria-label="Закрыть карточку">×</button></div><div id="detail-content"></div></div>
