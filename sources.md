@@ -8,8 +8,14 @@
 - Референс подачи интерактивных примеров. [NexCore AI](https://nexcoreai.ru/)
 - Фирменный знак в шапке. [Официальный сайт «Юнипро»](https://www.unipro.energy/)
 - Фирменный знак исполнителя и сведения о компании. [Официальный сайт 1С КСУ](https://www.1c-ksu.ru/)
-- Гарнитура Manrope, лицензия SIL Open Font License. [Репозиторий семейства](https://github.com/google/fonts/tree/main/ofl/manrope)
+- Гарнитура Montserrat, лицензия SIL Open Font License. [Репозиторий семейства](https://github.com/google/fonts/tree/main/ofl/montserrat)
 - Визуальный референс для композиции, фотографий на крупном формате и анимации. [Orvexa в каталоге Lovable](https://lovable.dev/templates/websites/services/orveka-editorial-agency-portfolio-studio-template)
 - Шатурская ГРЭС. Автор kishjar?, лицензия CC BY 4.0. [Фотография и условия использования](https://commons.wikimedia.org/wiki/File:Shatura_power_station.jpg)
 - Сургутская ГРЭС № 2. Автор Александр Попрыгин, лицензия CC BY 3.0. [Фотография и условия использования](https://commons.wikimedia.org/wiki/File:Сургутская_ГРЭС-2_-_panoramio_(1).jpg)
 - Берёзовская ГРЭС. Автор Tim18, лицензия CC BY-SA 3.0. [Фотография и условия использования](https://commons.wikimedia.org/wiki/File:Beryozovskaya_GRES.jpg)
+
+## Представление информации
+
+- [Яндекс. Представление информации на сайте](https://yandex.ru/support/webmaster/ru/recommendations/presentation)
+- [Яндекс. Юзабилити сайта](https://www.yandex.ru/support/webmaster/ru/recommendations/usability)
+- [Gravity UI. Dialog](https://gravity-ui.com/components/uikit/dialog)
