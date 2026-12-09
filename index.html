@@ -123,6 +123,20 @@ h2 { font-size: clamp(2.05rem, 4.25vw, 4.2rem); line-height: 1.02; font-weight: 
 .method h3 { margin-top: 17px; }
 .method .grid, .method .path { margin-top: 7px; }
 .method .tag { margin-top: 7px; }
+.project-prep { display: grid; gap: 8px; margin-top: 23px; }
+.project-prep .method { margin-top: 0; }
+.method-intro { margin-top: 10px; color: var(--muted); }
+.input-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0 0; }
+.input-list div { padding: 10px 12px; background: var(--pale); border-radius: 8px; }
+.input-list dt { font-weight: 750; }
+.input-list dd { margin: 3px 0 0; color: var(--muted); line-height: 1.5; }
+.project-calendar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; list-style: none; margin: 13px 0 0; padding: 0; }
+.project-calendar li { display: grid; align-content: start; gap: 5px; padding: 12px; border-top: 2px solid #65b6e0; border-radius: 6px; background: var(--pale); }
+.project-calendar span { color: #075787; font-size: .79rem; font-weight: 800; }
+.project-calendar p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.5; }
+.detail .project-calendar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.detail .project-calendar p { margin-top: 0; }
+.maturity-scale { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 22px; color: var(--muted); padding-left: 1.4rem; }
 .scroll-progress { position: fixed; inset: 0 0 auto; z-index: 8; height: 3px; pointer-events: none; }
 .scroll-progress i { display: block; width: 100%; height: 100%; transform: scaleX(0); transform-origin: left; background: #0088e5; }
 @supports (animation-timeline: scroll()) {
@@ -277,6 +291,7 @@ input[type="search"], input[type="text"] { border: 1px solid #8da7bd; color: var
   .hero-layout { grid-template-columns: minmax(0, 1fr); gap: 4px; padding-block: 42px 62px; }
   .hero-sphere { max-width: 305px; width: 84%; }
   .hero-credit { bottom: 15px; }
+  .project-calendar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 465px) {
   .wrap { width: calc(100% - 28px); }
@@ -291,6 +306,7 @@ input[type="search"], input[type="text"] { border: 1px solid #8da7bd; color: var
   .photo-grid { grid-template-columns: 1fr; }
   .photo-grid figure:first-child { margin-bottom: 0; }
   .audit-steps { grid-template-columns: 1fr; gap: 3px; }
+  .project-calendar, .detail .project-calendar, .input-list, .maturity-scale { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -316,7 +332,7 @@ const branches = [
   ['platforms', 'Платформы и данные', 'На чём работают приложения', 'left-bottom', ['platform', 'database', 'os']],
   ['integrations', 'Интеграции', 'Как системы обмениваются данными', 'top', ['exchange', 'catalog-exchange']],
   ['infrastructure', 'Инфраструктура и связь', 'Где работают системы', 'right-top', ['server', 'site', 'network']],
-  ['protection', 'Доступ и защита', 'Кто получает права и как они проверяются', 'right-mid', ['access-flow', 'role-matrix', 'requirement-access']],
+  ['protection', 'Доступ и защита', 'Кто получает права и как они проверяются', 'right-mid', ['access-flow', 'role-matrix', 'audit-security']],
   ['services', 'ИТ сервисы и активы', 'Как поддерживают системы', 'right-bottom', ['helpdesk', 'licenses', 'service-level']],
   ['development', 'ИИ и развитие', 'Что можно улучшить', 'bottom', ['assistant-model', 'roadmap']],
 ];
@@ -365,6 +381,8 @@ add('access-flow', 'Управление доступом', 'Доступ', 'П�
 add('access-request', 'Заявка на доступ', 'Операция', 'Руководитель указывает систему и роль, нужную сотруднику.', ['portal', 'access-approval']);
 add('access-approval', 'Согласование доступа', 'Операция', 'Владелец процесса проверяет полномочия и фиксирует решение.', ['access-request', 'role-matrix']);
 add('access-review', 'Пересмотр доступа', 'Операция', 'После смены должности владелец подтверждает актуальность роли или инициирует её отзыв.', ['people', 'requirement-access', 'risk-access']);
+add('audit-security', 'Проверка мер информационной безопасности', 'Согласуемый объём', 'Проверим порядок выдачи, пересмотра и отзыва прав, в том числе для администраторов. Рассмотрим журналирование событий и порядок реагирования на инциденты. Расширенный объём проверки согласуем отдельно.', ['access-flow', 'role-matrix', 'requirement-security'], { fields: { 'Доступ': 'Заявки, согласования, назначения и отзыв прав', 'События': 'Регистрация, мониторинг и оповещения', 'Инциденты': 'Ответственные, порядок расследования и устранения последствий' } });
+add('process-rules', 'Регламенты и фактическое выполнение процессов', 'Согласуемый объём', 'Сопоставим внутренние регламенты и инструкции с фактическим порядком работы. По согласованным процессам уточним роли, ручные операции и контрольные процедуры. Глубину обследования согласуем на старте.', ['branch-business', 'generation', 'repairs', 'safety', 'requirement-access'], { fields: { 'Для проверки': 'Регламенты, интервью с владельцами, записи об операциях и обращениях', 'Что зафиксируем': 'Расхождения, дублирующие операции и возможные пробелы в контроле' } });
 const roles = [
   ['role-edms', 'СЭД · роль согласующего', 'edms'],
   ['role-erp', 'ERP · роль специалиста по учёту', 'erp'],
@@ -425,12 +443,34 @@ for (const [id, title, body, links, level] of [
   ['audit-ai', 'Применение ИИ', 'Действующие и планируемые сценарии, готовность данных и инфраструктуры, интеграции, затраты и эффект. Для пилота фиксируем критерии и проверку человеком.', ['assistant-model', 'recommend-ai'], 'Не формализовано · критерии пилота предстоит согласовать'],
 ]) add(id, title, 'Направление аудита', body, links, { fields: { 'Оценка зрелости': level } });
 
+const auditInputs = [
+  ['Системы и площадки', 'Перечни площадок, систем, владельцев и команд сопровождения.'],
+  ['Архитектура и обмены', 'Схемы размещения и интеграций, паспорта систем и сведения о версиях.'],
+  ['Регламенты и планы', 'Действующие инструкции, правила доступа и планы развития подразделений.'],
+  ['Показатели работы', 'Данные мониторинга, журналы событий и обращений, сведения о лицензиях.'],
+];
+const projectCalendar = [
+  ['Месяц 1', 'Согласование периметра и сбор исходных данных', 'Установочная встреча, согласование плана интервью и порядка доступа.'],
+  ['Месяц 2', 'Обследование систем и инфраструктуры', 'Проверка систем, баз данных, обменов, размещения и доступности.'],
+  ['Месяц 3', 'Обследование сервисов и оценка рисков', 'Проверка сопровождения, активов и применения ИИ. Сверка предварительных оценок с владельцами.'],
+  ['Месяц 4', 'Подготовка итоговых материалов', 'Согласование выводов, подготовка рекомендаций и обсуждение результатов на итоговой встрече.'],
+];
+
 const deliverables = ['perimeter', 'report', 'risk-register', 'roadmap', 'conclusion', 'project-plan'];
-add('report', 'Отчёт о текущем состоянии', 'Пример результата', 'Реестры систем и интеграций, оценка текущего состояния и зрелости с обоснованием по каждому направлению.', auditAreas, { fields: { Формат: 'Карта и отчёт Word', Содержание: 'Объект, сведения, источник, оценка, обоснование' } });
-add('risk-register', 'Реестр рисков и замечаний', 'Пример результата', 'Основание, вероятность, влияние, бизнес-последствие и приоритет устранения.', ['risk-access', 'finding-access', 'recommend-access', 'roadmap']);
+const riskExamples = [
+  ['risk-service-outage', 'Простой критичных сервисов', 'Проверим, какие системы и процессы зависят от одного узла или канала и как быстро можно восстановить работу.', ['server', 'network', 'generation'], { Основание: 'Схемы размещения и связи, журнал сбоев, результаты восстановления', Вероятность: 'По частоте сбоев и наличию резервирования', Последствия: 'Перерыв в работе зависимых систем и операций', Приоритет: 'По критичности сервиса и допустимой длительности простоя' }],
+  ['risk-capacity', 'Нехватка вычислительных ресурсов', 'Сопоставим фактическую и прогнозную нагрузку с доступными ресурсами.', ['audit-infra', 'server', 'database'], { Основание: 'Мониторинг загрузки, пиковые показатели и планы развития', Вероятность: 'По динамике нагрузки и запасу ресурсов', Последствия: 'Замедление операций и снижение доступности систем', Приоритет: 'По прогнозному сроку исчерпания ресурсов и критичности операций' }],
+  ['risk-support-cost', 'Рост затрат на сопровождение', 'Оценим, какие активы и условия сопровождения могут увеличить расходы.', ['audit-services', 'helpdesk', 'licenses'], { Основание: 'Реестр лицензий, условия поддержки, данные об обращениях и повторных работах', Вероятность: 'По динамике затрат, срокам продления и нагрузке поддержки', Последствия: 'Рост расходов на поддержку и эксплуатацию', Приоритет: 'По величине ожидаемых расходов и срочности решения' }],
+];
+for (const [id, title, body, links, fields] of riskExamples) {
+  add(id, title, 'Риск для оценки', body, links, { fields });
+}
+add('report', 'Отчёт о текущем состоянии', 'Пример результата', 'Сводный отчёт по согласованному периметру с подтверждёнными сведениями и обоснованием оценок.', auditAreas, { fields: { 'Реестр систем и баз данных': 'Назначение, версии платформ и конфигураций, среды, владельцы и команды сопровождения', 'Схемы размещения и обменов': 'Площадки, ресурсы, связи систем, состав передаваемых данных и условия обмена', 'Оценка зрелости': 'Уровень по каждому направлению, основание оценки и сведения для проверки', Формат: 'Цифровая карта и отчёт Word' } });
+add('risk-register', 'Реестр рисков и замечаний', 'Пример результата', 'Для каждого риска укажем основание, затронутые системы и процессы, вероятность, последствия и приоритет устранения.', [...riskExamples.map(([id]) => id), 'risk-access', 'roadmap']);
 add('roadmap', 'Дорожная карта изменений', 'Пример результата', 'Сначала инвентаризация и согласование, затем пилоты и оценка фактического эффекта перед тиражированием.', ['action-access', ...recommendations], { fields: { 'Карточка мероприятия': 'Приоритет, зависимости, ответственный, сроки и критерий проверки', 'Бюджет': 'Ориентиры по этапам с допущениями' } });
-add('conclusion', 'Заключение и предложение следующих работ', 'Пример результата', 'Ключевые решения, состав и этапы дальнейших работ, роли, сроки и бюджетные ориентиры. Итоги представляются и защищаются на встрече.', ['report', 'risk-register', 'roadmap'], { fields: { Формат: 'Заключение и рекомендации Word, итоговая презентация' } });
-add('project-plan', 'План обследования', 'Пример результата', 'Старт в первую неделю: согласуем периметр, участников и порядок доступа. Затем интервью и замеры, сверка с владельцами, подготовка карты и защита выводов.', auditAreas, { fields: { Ориентир: 'Четыре месяца, уточняется после согласования объёма', 'На старте': 'Системы, площадки, процессы, владельцы и доступные документы', Внедрение: 'Возможный следующий этап после рекомендаций' } });
+add('conclusion', 'Заключение и рекомендации', 'Пример результата', 'Сформулируем основные выводы и рекомендации по развитию систем, инфраструктуры, интеграций и сопровождения. Итоги и дальнейшие работы обсудим на итоговой встрече.', ['report', 'risk-register', 'roadmap'], { fields: { Формат: 'Заключение, рекомендации и итоговая презентация' } });
+add('project-plan', 'План обследования', 'Организация работ', 'Продолжительность аудита составляет ориентировочно четыре месяца. Уточним срок после согласования объёма работ.', ['audit-inputs', ...auditAreas], { calendar: true, planned: true });
+add('audit-inputs', 'Исходные данные для аудита', 'Подготовка', 'На установочной встрече согласуем список участников, план интервью, перечень исходных данных и порядок доступа.', ['project-plan', 'perimeter'], { fields: Object.fromEntries(auditInputs), planned: true });
 add('assistant-model', 'ИИ-помощник по карте', 'Сценарий ИИ', 'Ответы по демонстрационной карте со ссылками на источники. Для рабочей версии отдельно согласуются доступ, контроль ответов и сопровождение.', ['role-matrix', 'perimeter', 'roadmap'], { assistant: true });
 
 const nodes = Object.fromEntries(entries.map((item) => [item.id, item]));
@@ -469,7 +509,7 @@ const branchLink = (branch) => 'link-' + branch[0];
 const nodeButton = (id, label = nodes[id]?.title, variant = 'tile') =>
   `<button class="${variant}" type="button" data-open="${id}">${escape(label)}</button>`;
 const tiles = (ids, variant) => ids.map((id) => nodeButton(id, undefined, variant)).join('');
-const marker = (item) => item.refs ? 'Открытые сведения' : 'Демонстрационная модель';
+const marker = (item) => item.refs ? 'Открытые сведения' : item.planned ? 'Предложение по проекту' : 'Демонстрационная модель';
 const refs = (keys) => keys.map((id) => {
   const [title, url, date] = sources[id];
   return `<a class="source" href="${escape(url)}" target="_blank" rel="noopener">${escape(title)}<small>${escape(date)}</small></a>`;
@@ -486,6 +526,7 @@ const outputs = [
   ['perimeter', 'Цифровая карта периметра', 'Связи между процессами, системами, инфраструктурой, владельцами и документами.'],
   ['report', 'Отчёт о текущем состоянии', 'Результаты обследования по четырём блокам и обоснование оценок.'],
   ['risk-register', 'Реестр рисков и замечаний', 'Основания выводов, последствия для процессов и приоритет устранения.'],
+  ['conclusion', 'Заключение и рекомендации', 'Основные выводы, предложения по развитию и обсуждение результатов на итоговой встрече.'],
   ['roadmap', 'План мероприятий', 'Очередность работ, зависимости, ожидаемый эффект, бюджетные оценки и критерии приёмки.'],
 ];
 
@@ -572,6 +613,11 @@ for (const event of ['pointerout', 'focusout']) {
   });
 }
 
+function renderCalendar() {
+  return `<ol class="project-calendar">${projectCalendar.map(([month, title, description]) =>
+    `<li><span>${escape(month)}</span><strong>${escape(title)}</strong><p>${escape(description)}</p></li>`).join('')}</ol>`;
+}
+
 $('#assessment-content').innerHTML = `
   <ol class="audit-steps">
     <li data-reveal><h3>Согласование периметра</h3><p>Фиксируем объекты, участников, доступы и критерии оценки.</p></li>
@@ -579,10 +625,21 @@ $('#assessment-content').innerHTML = `
     <li data-reveal><h3>Оценка состояния</h3><p>Сверяем сведения с владельцами, определяем зрелость и риски.</p></li>
     <li data-reveal><h3>План изменений</h3><p>Расставляем приоритеты, оцениваем эффект, ресурсы и бюджет.</p></li>
   </ol>
+  <div class="project-prep">
+    <details class="method"><summary>Что потребуется от «Юнипро»</summary>
+      <p class="method-intro">На установочной встрече согласуем список участников, план интервью, перечень исходных данных и порядок доступа.</p>
+      <dl class="input-list">${auditInputs.map(([title, description]) => `<div><dt>${escape(title)}</dt><dd>${escape(description)}</dd></div>`).join('')}</dl>
+    </details>
+    <details class="method"><summary>Календарный план</summary>
+      <p class="method-intro">${escape(nodes['project-plan'].body)}</p>
+      ${renderCalendar()}
+    </details>
+  </div>
   <details class="method"><summary>Критерии оценки</summary>
     <h3>Требования</h3><div id="requirement-picker"></div>
     <h3>Оценка зрелости</h3>
     <p>Проверим, насколько процессы описаны, соблюдаются и контролируются.</p>
+    <ol class="maturity-scale"><li>Не формализовано</li><li>Применяется частично</li><li>Регламентировано</li><li>Измеряется и контролируется</li></ol>
     <div class="grid two">${tiles(auditAreas)}</div>
     <h3>Как обосновываем вывод</h3><p class="tag">Демонстрационная модель</p>
     <div class="path light-path">${assessmentPath.map((id) => nodeButton(id, nodes[id].type, 'path-node')).join('')}</div>
@@ -633,6 +690,7 @@ function renderDetail(id) {
       <h2 id="detail-title">${escape(item.title)}</h2>
       ${item.quote ? `<blockquote>${escape(item.body)}</blockquote>` : `<p class="detail-body">${escape(item.body)}</p>`}
       ${item.fields ? `<dl>${Object.entries(item.fields).map(([label, text]) => `<div><dt>${escape(label)}</dt><dd>${escape(text)}</dd></div>`).join('')}</dl>` : ''}
+      ${item.calendar ? renderCalendar() : ''}
       ${item.assistant ? '<button class="primary" data-action="assistant">Задать вопрос</button>' : ''}
       ${related.length ? `<h3>Связанные объекты</h3><div class="stack">${tiles(related)}</div>` : ''}
       ${item.refs ? `<h3>Источники</h3><div class="stack">${refs(item.refs)}</div>` : ''}`;
